@@ -21,9 +21,10 @@ function Shell({ children }: { children: ReactNode }) {
 
   return (
     <>
+      {/* Hidden above the viewport; slides into the header bar on keyboard focus. */}
       <a
         href="#main"
-        className="sr-only rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100"
+        className="fixed top-3 left-1/2 z-100 inline-flex h-10 -translate-x-1/2 -translate-y-[calc(100%+1rem)] items-center rounded-lg bg-teal px-4 text-sm font-semibold whitespace-nowrap text-white shadow-md transition-transform duration-200 focus-visible:translate-y-0"
       >
         {tr(ui.skipToContent)}
       </a>
