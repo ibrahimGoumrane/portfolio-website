@@ -6,45 +6,27 @@ import { useLanguage } from "@/lib/language-context";
 import { domains, ui, type Domain, type L, type Status } from "@/lib/content";
 
 /* ------------------------------------------------------------------ */
-/* Domain colours — full class strings so Tailwind can see them         */
+/* Domain styles — one accent for every kind of work; the tag's word   */
+/* tells the kinds apart. Full class strings so Tailwind can see them. */
 /* ------------------------------------------------------------------ */
+
+const accent = {
+  fill: "bg-teal",
+  ink: "text-teal-ink",
+  tint: "bg-teal-tint",
+  border: "border-teal",
+  edge: "border-l-teal",
+  onFill: "text-white",
+};
 
 export const domainStyle: Record<
   Domain,
   { fill: string; ink: string; tint: string; border: string; edge: string; onFill: string }
 > = {
-  retrieval: {
-    fill: "bg-cobalt",
-    ink: "text-cobalt-ink",
-    tint: "bg-cobalt-tint",
-    border: "border-cobalt",
-    edge: "border-l-cobalt",
-    onFill: "text-white",
-  },
-  agents: {
-    fill: "bg-rose",
-    ink: "text-rose-ink",
-    tint: "bg-rose-tint",
-    border: "border-rose",
-    edge: "border-l-rose",
-    onFill: "text-ink",
-  },
-  cloud: {
-    fill: "bg-emerald",
-    ink: "text-emerald-ink",
-    tint: "bg-emerald-tint",
-    border: "border-emerald",
-    edge: "border-l-emerald",
-    onFill: "text-ink",
-  },
-  product: {
-    fill: "bg-saffron",
-    ink: "text-saffron-ink",
-    tint: "bg-saffron-tint",
-    border: "border-saffron",
-    edge: "border-l-saffron",
-    onFill: "text-ink",
-  },
+  retrieval: accent,
+  agents: accent,
+  cloud: accent,
+  product: accent,
 };
 
 /** A small tag naming the kind of work, in that kind's colour. */
@@ -54,7 +36,7 @@ export function DomainTag({ domain }: { domain: Domain }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-medium",
         style.tint,
         style.ink
       )}
@@ -136,13 +118,13 @@ export function StatusBadge({ status }: { status: Status }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium",
-        isActive ? "bg-emerald-tint text-emerald-ink" : "bg-muted text-ink-soft"
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-medium",
+        isActive ? "bg-teal-tint text-teal-ink" : "bg-muted text-ink-soft"
       )}
     >
       <span
         aria-hidden="true"
-        className={cn("size-1.5 rounded-full", isActive ? "bg-emerald" : "bg-ink-soft")}
+        className={cn("size-1.5 rounded-full", isActive ? "bg-teal" : "bg-ink-soft")}
       />
       {label}
     </span>
@@ -173,7 +155,7 @@ export function PrimaryLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={cn(buttonBase, "bg-cobalt text-white hover:bg-cobalt-ink", className)}
+      className={cn(buttonBase, "bg-teal text-white hover:bg-teal-ink", className)}
     >
       {children}
     </a>
@@ -197,7 +179,7 @@ export function GhostLink({
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         buttonBase,
-        "border-2 border-ink bg-paper text-ink hover:bg-saffron-tint",
+        "border border-rule bg-paper text-ink hover:border-ink",
         className
       )}
     >

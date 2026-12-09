@@ -22,7 +22,7 @@ export function ArticlePage({ slug }: { slug: string }) {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
               <li>
-                <Link href={homePath(language)} className="font-medium text-cobalt-ink hover:underline">
+                <Link href={homePath(language)} className="font-medium text-teal-ink hover:underline">
                   {tr(ui.home)}
                 </Link>
               </li>
@@ -62,7 +62,7 @@ export function ArticlePage({ slug }: { slug: string }) {
         <div className="mt-14 flex flex-wrap gap-3 border-t border-rule pt-8">
           <a
             href={`mailto:${identity.email}`}
-            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-saffron px-5 py-3 text-base font-bold text-ink transition-colors duration-200 hover:bg-saffron-tint"
+            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-teal px-5 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-teal-ink"
           >
             {tr(ui.similarProject)}
           </a>

@@ -21,9 +21,7 @@ export function Testimonials() {
               key={t.id}
               className={cn(
                 "flex flex-col rounded-2xl p-6 sm:p-8",
-                lead ? "bg-cobalt text-white md:col-span-2" : "border-2 border-ink",
-                i === 1 && "bg-saffron-tint",
-                i === 2 && "bg-rose-tint"
+                lead ? "bg-ink text-white md:col-span-2" : "border border-rule bg-paper"
               )}
             >
               {t.headline && (

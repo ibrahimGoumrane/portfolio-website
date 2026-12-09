@@ -26,11 +26,11 @@ export function Toolbox() {
           <h3 className="semi-wide text-lg font-bold">{tr(ui.sections.education)}</h3>
           <ul className="mt-4 space-y-4">
             {education.map((entry) => (
-              <li key={entry.id} className="rounded-xl bg-cobalt-tint p-5">
+              <li key={entry.id} className="rounded-xl bg-teal-tint p-5">
                 <p className="font-bold">{entry.school}</p>
                 <p className="text-sm text-ink-soft">{tr(entry.schoolFull)}</p>
                 <p className="mt-3 text-sm">{tr(entry.degree)}</p>
-                <p className="mt-1 text-sm font-medium text-cobalt-ink">{tr(entry.period)}</p>
+                <p className="mt-1 text-sm font-medium text-teal-ink">{tr(entry.period)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{tr(entry.detail)}</p>
               </li>
             ))}
@@ -40,7 +40,7 @@ export function Toolbox() {
           <ul className="mt-3 space-y-2.5">
             {recognition.map((item, i) => (
               <li key={i} className="flex gap-3 text-sm leading-relaxed">
-                <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-sm bg-saffron" />
+                <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-sm bg-stone" />
                 {tr(item)}
               </li>
             ))}

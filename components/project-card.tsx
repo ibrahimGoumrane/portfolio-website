@@ -39,7 +39,7 @@ export function ProjectCard({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
             className="object-cover object-top"
           />
-          <span className="absolute bottom-3 left-3 grid size-11 place-items-center rounded-full bg-cobalt text-white transition-transform duration-200 group-hover:scale-110">
+          <span className="absolute bottom-3 left-3 grid size-11 place-items-center rounded-full bg-teal text-white transition-transform duration-200 group-hover:scale-110">
             <Play className="size-4 translate-x-px" />
           </span>
         </button>

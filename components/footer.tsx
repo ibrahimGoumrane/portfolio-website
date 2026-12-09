@@ -9,7 +9,7 @@ export function Footer() {
   const year = 2026;
 
   return (
-    <footer id="contact" className="scroll-mt-20 bg-cobalt text-white">
+    <footer id="contact" className="scroll-mt-20 bg-teal text-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 md:py-24 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <div>
@@ -22,7 +22,7 @@ export function Footer() {
 
             <a
               href={`mailto:${identity.email}`}
-              className="semi-wide mt-8 inline-block rounded-lg bg-saffron px-5 py-3 text-base font-bold break-all text-ink transition-colors duration-200 hover:bg-white sm:text-xl"
+              className="semi-wide mt-8 inline-block rounded-lg bg-white px-5 py-3 text-base font-semibold break-all text-ink transition-colors duration-200 hover:bg-teal-tint sm:text-xl"
             >
               {identity.email}
             </a>
@@ -31,7 +31,7 @@ export function Footer() {
               <a
                 href={identity.cv}
                 download="Ibrahim_Goumrane_CV.pdf"
-                className="inline-flex min-h-11 items-center rounded-lg border-2 border-white px-4 font-semibold transition-colors duration-200 hover:bg-white hover:text-cobalt-ink"
+                className="inline-flex min-h-11 items-center rounded-lg border-2 border-white px-4 font-semibold transition-colors duration-200 hover:bg-white hover:text-teal-ink"
               >
                 {tr(ui.downloadCvLong)}
               </a>
@@ -50,7 +50,7 @@ export function Footer() {
               <ul className="mt-3 space-y-2 text-sm text-white/90">
                 {contact.availableFor.map((item, i) => (
                   <li key={i} className="flex gap-2.5">
-                    <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-sm bg-saffron" />
+                    <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-sm bg-white/70" />
                     {tr(item)}
                   </li>
                 ))}
@@ -82,7 +82,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-cobalt-ink"
+              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-teal-ink"
             >
               <Github className="size-5" aria-hidden="true" />
             </a>
@@ -91,7 +91,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-cobalt-ink"
+              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-teal-ink"
             >
               <Linkedin className="size-5" aria-hidden="true" />
             </a>

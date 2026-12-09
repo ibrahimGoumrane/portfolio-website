@@ -23,7 +23,7 @@ function Shell({ children }: { children: ReactNode }) {
     <>
       <a
         href="#main"
-        className="sr-only rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100"
+        className="sr-only rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100"
       >
         {tr(ui.skipToContent)}
       </a>

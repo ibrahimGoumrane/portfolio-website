@@ -4,37 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ------------------------------------------------------------------
-   Engineer's notebook: white paper, a faint blue grid, and four tile
-   colours taken from Moroccan zellige. Each colour stands for one kind
-   of work (see `Domain` in lib/content.ts) and is used only for that.
+   Graphite & Teal: off-white paper, near-black ink and a single teal
+   accent. Kinds of work are told apart by their label, not by colour.
 
-   Each colour comes in three strengths:
-     fill  — solid shapes and large type
-     ink   — text on white or on its tint (all ≥ 4.5:1)
-     tint  — quiet backgrounds
+     teal   — the accent: buttons, links, tags (ink ≥ 4.5:1 on white)
+     stone  — quiet neutral panels and markers
    ------------------------------------------------------------------ */
 :root {
-  --paper: #ffffff;
-  --ink: #13152b;
-  --ink-soft: #565b76;
-  --rule: #dde2ee;
-  --grid-line: #e9eef9;
+  --paper: #fafaf9;
+  --ink: #18181b;
+  --ink-soft: #52525b;
+  --rule: #e4e4e7;
 
-  --cobalt: #2d5bff;
-  --cobalt-ink: #1d3fc4;
-  --cobalt-tint: #e9eeff;
+  --teal: #0f766e;
+  --teal-ink: #0d6560;
+  --teal-tint: #e6f2f1;
 
-  --rose: #f0457e;
-  --rose-ink: #b8215a;
-  --rose-tint: #ffe8f0;
-
-  --emerald: #12a06e;
-  --emerald-ink: #0b7450;
-  --emerald-tint: #e1f6ec;
-
-  --saffron: #ffc21a;
-  --saffron-ink: #8a5f00;
-  --saffron-tint: #fff4d2;
+  --stone: #3f3f46;
+  --stone-ink: #52525b;
+  --stone-tint: #f1f1ef;
 
   /* shadcn token names, mapped onto the palette above */
   --background: var(--paper);
@@ -43,60 +31,54 @@
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--cobalt);
+  --primary: var(--teal);
   --primary-foreground: #ffffff;
-  --secondary: #f3f5fa;
+  --secondary: var(--stone-tint);
   --secondary-foreground: var(--ink);
-  --muted: #f3f5fa;
+  --muted: var(--stone-tint);
   --muted-foreground: var(--ink-soft);
-  --accent: var(--emerald-tint);
-  --accent-foreground: var(--emerald-ink);
+  --accent: var(--teal-tint);
+  --accent-foreground: var(--teal-ink);
   --destructive: #d92d20;
   --destructive-foreground: #ffffff;
   --border: var(--rule);
   --input: var(--rule);
-  --ring: var(--cobalt);
+  --ring: var(--teal);
 
-  --chart-1: var(--cobalt);
-  --chart-2: var(--rose);
-  --chart-3: var(--emerald);
-  --chart-4: var(--saffron);
+  --chart-1: var(--teal);
+  --chart-2: var(--stone);
+  --chart-3: var(--teal-ink);
+  --chart-4: var(--ink-soft);
   --chart-5: var(--ink-soft);
 
   --sidebar: var(--paper);
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--cobalt);
+  --sidebar-primary: var(--teal);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3f5fa;
+  --sidebar-accent: var(--stone-tint);
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--rule);
-  --sidebar-ring: var(--cobalt);
+  --sidebar-ring: var(--teal);
 
   --radius: 0.625rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-rule: var(--rule);
 
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-ink: var(--cobalt-ink);
-  --color-cobalt-tint: var(--cobalt-tint);
-  --color-rose: var(--rose);
-  --color-rose-ink: var(--rose-ink);
-  --color-rose-tint: var(--rose-tint);
-  --color-emerald: var(--emerald);
-  --color-emerald-ink: var(--emerald-ink);
-  --color-emerald-tint: var(--emerald-tint);
-  --color-saffron: var(--saffron);
-  --color-saffron-ink: var(--saffron-ink);
-  --color-saffron-tint: var(--saffron-tint);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-teal-tint: var(--teal-tint);
+  --color-stone: var(--stone);
+  --color-stone-ink: var(--stone-ink);
+  --color-stone-tint: var(--stone-tint);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -149,12 +131,12 @@
     text-rendering: optimizeLegibility;
   }
   :focus-visible {
-    outline: 2px solid var(--cobalt);
+    outline: 2px solid var(--teal);
     outline-offset: 3px;
     border-radius: 4px;
   }
   ::selection {
-    background: var(--saffron);
+    background: var(--teal-tint);
     color: var(--ink);
   }
 }
@@ -169,21 +151,17 @@ html {
    Utilities
    ------------------------------------------------------------------ */
 
-/* Archivo's width axis: headlines are set extra-wide, body stays normal */
+/* Display text: headlines tighten slightly, sub-heads a little less */
 .wide {
-  font-stretch: 125%;
+  letter-spacing: -0.025em;
 }
 .semi-wide {
-  font-stretch: 112%;
+  letter-spacing: -0.012em;
 }
 
-/* Graph paper, 24px squares */
+/* The header band of the home, case and article pages */
 .graph-paper {
   background-color: var(--paper);
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
 }
 
 .tnum {

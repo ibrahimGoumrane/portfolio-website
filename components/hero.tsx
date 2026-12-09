@@ -19,8 +19,8 @@ export function Hero() {
       <div className="mx-auto w-full max-w-6xl px-4 pt-28 pb-16 sm:px-8 md:pt-32 md:pb-20 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.55fr_1fr] lg:gap-16">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-emerald-tint px-3 py-1.5 text-sm font-medium text-emerald-ink">
-              <span aria-hidden="true" className="size-2 rounded-full bg-emerald" />
+            <p className="inline-flex items-center gap-2 rounded-full bg-teal-tint px-3 py-1.5 font-mono text-xs font-medium text-teal-ink">
+              <span aria-hidden="true" className="size-2 rounded-full bg-teal" />
               {tr(hero.status)}
             </p>
 
@@ -42,7 +42,7 @@ export function Hero() {
               <span aria-hidden="true" className="hidden size-1 rounded-full bg-rule sm:block" />
               <a
                 href={`mailto:${identity.email}`}
-                className="font-medium text-cobalt-ink underline-offset-4 hover:underline"
+                className="font-medium text-teal-ink underline-offset-4 hover:underline"
               >
                 {identity.email}
               </a>
@@ -50,7 +50,7 @@ export function Hero() {
           </div>
 
           <div className="mx-auto w-full max-w-xs lg:mx-0 lg:max-w-none">
-            <div className="relative aspect-4/5 overflow-hidden rounded-2xl border-2 border-ink bg-paper shadow-[10px_10px_0_var(--saffron)]">
+            <div className="relative aspect-4/5 overflow-hidden rounded-2xl border border-rule bg-paper">
               <Image
                 src="/main.jpeg"
                 alt={tr(hero.portraitAlt)}
@@ -67,11 +67,11 @@ export function Hero() {
                   key={metric.value}
                   className={cn(
                     "rounded-xl p-4",
-                    i === 0 ? "bg-cobalt text-white" : "bg-rose-tint text-ink"
+                    i === 0 ? "bg-ink text-white" : "border border-rule bg-paper text-ink"
                   )}
                 >
                   <dt className="wide tnum text-3xl leading-none font-extrabold">{metric.value}</dt>
-                  <dd className={cn("mt-2 text-sm leading-snug", i === 0 ? "text-white/90" : "text-rose-ink")}>
+                  <dd className={cn("mt-2 text-sm leading-snug", i === 0 ? "text-white/85" : "text-ink-soft")}>
                     {tr(metric.label)}
                   </dd>
                 </div>
@@ -171,10 +171,10 @@ function EndNode({
   return (
     <div
       style={style}
-      className="map-node flex flex-col justify-center rounded-xl border-2 border-saffron bg-saffron-tint px-4 py-4"
+      className="map-node flex flex-col justify-center rounded-xl border border-rule bg-stone-tint px-4 py-4"
     >
       <p className="semi-wide text-base font-bold">{label}</p>
-      <p className="mt-1.5 text-sm leading-snug text-saffron-ink">{detail}</p>
+      <p className="mt-1.5 text-sm leading-snug text-stone-ink">{detail}</p>
     </div>
   );
 }
