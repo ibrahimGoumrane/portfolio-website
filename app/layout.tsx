@@ -1,24 +1,32 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { seo } from "@/lib/content";
 import { SITE_URL } from "@/lib/routes";
 import "./globals.css";
 
-// IBM Plex Sans for text, Plex Mono for small technical labels.
-const plexSans = IBM_Plex_Sans({
+// Instrument Serif for headlines, Inter Tight for text, JetBrains Mono
+// for the search box, scores and small labels.
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-sans",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-plex-mono",
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -41,14 +49,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   // No maximum-scale / user-scalable — pinch zoom stays available.
-  themeColor: "#fafaf9",
+  themeColor: "#f3f3ef",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${instrument.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body className="font-sans antialiased">
         {children}
         <Analytics />

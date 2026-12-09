@@ -6,17 +6,17 @@ import { useLanguage } from "@/lib/language-context";
 import { domains, ui, type Domain, type L, type Status } from "@/lib/content";
 
 /* ------------------------------------------------------------------ */
-/* Domain styles — one accent for every kind of work; the tag's word   */
+/* Domain styles — one signal accent for every kind of work; the tag's word   */
 /* tells the kinds apart. Full class strings so Tailwind can see them. */
 /* ------------------------------------------------------------------ */
 
 const accent = {
-  fill: "bg-teal",
-  ink: "text-teal-ink",
-  tint: "bg-teal-tint",
-  border: "border-teal",
-  edge: "border-l-teal",
-  onFill: "text-white",
+  fill: "bg-signal",
+  ink: "text-signal-ink",
+  tint: "bg-signal-tint",
+  border: "border-signal",
+  edge: "border-l-signal",
+  onFill: "text-ink",
 };
 
 export const domainStyle: Record<
@@ -80,7 +80,7 @@ export function Section({
 export function SectionHeading({ title, lede }: { title: string; lede?: string }) {
   return (
     <header className="mb-10 max-w-2xl md:mb-12">
-      <h2 className="wide text-3xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-4xl">
+      <h2 className="wide text-4xl leading-[1.02] text-balance sm:text-5xl">
         {title}
       </h2>
       {lede && (
@@ -119,12 +119,12 @@ export function StatusBadge({ status }: { status: Status }) {
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-medium",
-        isActive ? "bg-teal-tint text-teal-ink" : "bg-muted text-ink-soft"
+        isActive ? "bg-signal-tint text-signal-ink" : "bg-muted text-ink-soft"
       )}
     >
       <span
         aria-hidden="true"
-        className={cn("size-1.5 rounded-full", isActive ? "bg-teal" : "bg-ink-soft")}
+        className={cn("size-1.5 rounded-full", isActive ? "bg-signal" : "bg-ink-soft")}
       />
       {label}
     </span>
@@ -155,7 +155,7 @@ export function PrimaryLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={cn(buttonBase, "bg-teal text-white hover:bg-teal-ink", className)}
+      className={cn(buttonBase, "bg-ink text-white hover:bg-signal hover:text-ink", className)}
     >
       {children}
     </a>

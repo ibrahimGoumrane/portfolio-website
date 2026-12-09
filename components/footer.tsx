@@ -9,11 +9,11 @@ export function Footer() {
   const year = 2026;
 
   return (
-    <footer id="contact" className="scroll-mt-20 bg-teal text-white">
+    <footer id="contact" className="scroll-mt-20 bg-ink text-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 md:py-24 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
           <div>
-            <h2 className="wide max-w-[18ch] text-3xl leading-[1.05] font-extrabold text-balance sm:text-5xl">
+            <h2 className="wide max-w-[18ch] text-4xl leading-[1.02] text-balance sm:text-6xl">
               {tr(contact.title)}
             </h2>
             <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-white/90">
@@ -22,7 +22,7 @@ export function Footer() {
 
             <a
               href={`mailto:${identity.email}`}
-              className="semi-wide mt-8 inline-block rounded-lg bg-white px-5 py-3 text-base font-semibold break-all text-ink transition-colors duration-200 hover:bg-teal-tint sm:text-xl"
+              className="semi-wide mt-8 inline-block rounded-lg bg-white px-5 py-3 text-base font-semibold break-all text-ink transition-colors duration-200 hover:bg-signal-tint sm:text-xl"
             >
               {identity.email}
             </a>
@@ -31,7 +31,7 @@ export function Footer() {
               <a
                 href={identity.cv}
                 download="Ibrahim_Goumrane_CV.pdf"
-                className="inline-flex min-h-11 items-center rounded-lg border-2 border-white px-4 font-semibold transition-colors duration-200 hover:bg-white hover:text-teal-ink"
+                className="inline-flex min-h-11 items-center rounded-lg border-2 border-white px-4 font-semibold transition-colors duration-200 hover:bg-white hover:text-ink"
               >
                 {tr(ui.downloadCvLong)}
               </a>
@@ -82,7 +82,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-teal-ink"
+              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink"
             >
               <Github className="size-5" aria-hidden="true" />
             </a>
@@ -91,7 +91,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-teal-ink"
+              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink"
             >
               <Linkedin className="size-5" aria-hidden="true" />
             </a>

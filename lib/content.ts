@@ -91,6 +91,12 @@ export const hero = {
     en: "I build RAG and multi-agent systems that run in production.",
     fr: "Je construis des systèmes RAG et multi-agents qui tournent en production.",
   } as L,
+  /** The headline as displayed: the accent part is set in italic orange. */
+  headlineLead: {
+    en: "I build RAG and multi-agent systems that run",
+    fr: "Je construis des systèmes RAG et multi-agents qui tournent",
+  } as L,
+  headlineAccent: { en: "in production.", fr: "en production." } as L,
   lede: {
     en: "Search over large document collections, agents that act on what they find, and the Google Cloud infrastructure under both. Recent work: 1.8 million passages of Moroccan law searchable in French or Arabic, and a report-writing agent platform used inside OCP Group.",
     fr: "La recherche dans de grands fonds documentaires, des agents qui agissent sur ce qu'ils trouvent, et l'infrastructure Google Cloud sous les deux. Récemment : 1,8 million de passages de droit marocain interrogeables en français ou en arabe, et une plateforme d'agents rédigeant des rapports, utilisée au Groupe OCP.",
@@ -101,6 +107,30 @@ export const hero = {
     en: "Portrait of Ibrahim Goumrane",
     fr: "Portrait d'Ibrahim Goumrane",
   } as L,
+};
+
+/** The hero's search box: a real keyword search over the case studies. */
+export const search = {
+  label: { en: "Search my work", fr: "Chercher dans mes travaux" } as L,
+  prompt: { en: "search my work:", fr: "chercher :" } as L,
+  defaultQuery: { en: "arabic legal rag", fr: "rag juridique arabe" } as L,
+  suggestions: ["agents", "mcp", "whatsapp", "cloud run", "pgvector"],
+  all: { en: "all", fr: "tout" } as L,
+  filterLabel: { en: "Filter by kind of work", fr: "Filtrer par type de travail" } as L,
+  results: {
+    en: "{n} results · ranked by keyword match",
+    fr: "{n} résultats · classés par correspondance",
+  } as L,
+  result: {
+    en: "1 result · ranked by keyword match",
+    fr: "1 résultat · classé par correspondance",
+  } as L,
+  browse: { en: "{n} case studies · newest first", fr: "{n} études de cas · les plus récentes d'abord" } as L,
+  noResults: { en: "Nothing matches “{q}”. Try:", fr: "Aucun résultat pour « {q} ». Essayez :" } as L,
+  scoreLabel: { en: "match", fr: "corresp." } as L,
+  seeAll: { en: "See all {n} case studies", fr: "Voir les {n} études de cas" } as L,
+  statsTitle: "index.stats",
+  startProject: { en: "Start a project", fr: "Démarrer un projet" } as L,
 };
 
 export const metrics: { value: string; label: L }[] = [

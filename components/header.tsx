@@ -77,7 +77,7 @@ export function Header() {
         <Link href={home} className="flex items-center gap-2.5 rounded-md">
           <span
             aria-hidden="true"
-            className="wide grid size-9 place-items-center rounded-lg bg-teal text-sm font-extrabold text-white"
+            className="grid size-9 place-items-center rounded-lg bg-signal font-mono text-sm font-bold text-ink"
           >
             {identity.initials}
           </span>
@@ -121,7 +121,7 @@ export function Header() {
           <a
             href={identity.cv}
             download="Ibrahim_Goumrane_CV.pdf"
-            className="hidden h-11 items-center rounded-lg bg-teal px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-teal-ink sm:inline-flex"
+            className="hidden h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-signal hover:text-ink sm:inline-flex"
           >
             {tr(ui.downloadCvLong)}
           </a>
@@ -164,7 +164,7 @@ export function Header() {
             <a
               href={identity.cv}
               download="Ibrahim_Goumrane_CV.pdf"
-              className="inline-flex min-h-11 items-center rounded-lg bg-teal px-4 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white"
             >
               {tr(ui.downloadCvLong)}
             </a>

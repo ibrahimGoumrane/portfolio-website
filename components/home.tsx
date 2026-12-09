@@ -1,6 +1,7 @@
 "use client";
 
-import { Hero } from "./hero";
+import { Hero, SystemMap } from "./hero";
+import { Section } from "./primitives";
 import { Work } from "./work";
 import { Testimonials } from "./testimonials";
 import { Experience } from "./experience";
@@ -12,6 +13,9 @@ export function Home() {
     <>
       <Hero />
       <Work />
+      <Section id="system" bleed="border-t border-rule">
+        <SystemMap />
+      </Section>
       <Testimonials />
       <Experience />
       <Projects />

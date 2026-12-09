@@ -26,11 +26,11 @@ export function Toolbox() {
           <h3 className="semi-wide text-lg font-bold">{tr(ui.sections.education)}</h3>
           <ul className="mt-4 space-y-4">
             {education.map((entry) => (
-              <li key={entry.id} className="rounded-xl bg-teal-tint p-5">
+              <li key={entry.id} className="rounded-xl bg-signal-tint p-5">
                 <p className="font-bold">{entry.school}</p>
                 <p className="text-sm text-ink-soft">{tr(entry.schoolFull)}</p>
                 <p className="mt-3 text-sm">{tr(entry.degree)}</p>
-                <p className="mt-1 text-sm font-medium text-teal-ink">{tr(entry.period)}</p>
+                <p className="mt-1 text-sm font-medium text-signal-ink">{tr(entry.period)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{tr(entry.detail)}</p>
               </li>
             ))}

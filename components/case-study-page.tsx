@@ -26,13 +26,13 @@ export function CaseStudyPage({ slug }: { slug: string }) {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
               <li>
-                <Link href={homePath(language)} className="font-medium text-teal-ink hover:underline">
+                <Link href={homePath(language)} className="font-medium text-signal-ink hover:underline">
                   {tr(ui.home)}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`${homePath(language)}#work`} className="font-medium text-teal-ink hover:underline">
+                <Link href={`${homePath(language)}#work`} className="font-medium text-signal-ink hover:underline">
                   {tr(ui.backToWork)}
                 </Link>
               </li>
@@ -44,7 +44,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
             <StatusBadge status={view.status} />
           </div>
 
-          <h1 className="wide mt-5 text-[2rem] leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl">
+          <h1 className="wide mt-5 text-[2.5rem] leading-[1.02] text-balance sm:text-6xl">
             {tr(view.title)}
           </h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{tr(view.hook)}</p>
@@ -125,7 +125,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         ))}
 
         {testimonial && (
-          <figure className="mb-12 rounded-2xl bg-teal p-6 text-white sm:p-8">
+          <figure className="mb-12 rounded-2xl bg-ink p-6 text-white sm:p-8">
             <blockquote className="semi-wide text-lg leading-relaxed font-medium sm:text-xl">
               <p>{tr(testimonial.quote)}</p>
             </blockquote>
@@ -146,7 +146,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         <div className="flex flex-wrap gap-3">
           <a
             href={`mailto:${identity.email}`}
-            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-teal px-5 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-teal-ink"
+            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-signal px-5 py-3 text-base font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-white"
           >
             {tr(ui.similarProject)}
           </a>

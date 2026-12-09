@@ -32,7 +32,7 @@ export function CaseLink({ slug, title }: { slug: string; title: string }) {
   return (
     <Link
       href={casePath(language, slug)}
-      className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-teal"
+      className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-signal hover:text-ink"
     >
       {tr(ui.readCaseStudy)}
       <span className="sr-only">: {title}</span>
@@ -46,7 +46,7 @@ function Featured() {
 
   return (
     <article className="overflow-hidden rounded-2xl border border-rule bg-paper">
-      <div className={cn("px-5 py-6 sm:px-8 sm:py-8", s.tint)}>
+      <div className="border-b border-rule px-5 py-6 sm:px-8 sm:py-8">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-white">
             {tr(ui.featured)}
@@ -54,7 +54,7 @@ function Featured() {
           <DomainTag domain="agents" />
           <StatusBadge status="live" />
         </div>
-        <h3 className="wide mt-5 max-w-[26ch] text-2xl leading-[1.1] font-extrabold text-balance sm:text-3xl">
+        <h3 className="wide mt-5 max-w-[26ch] text-3xl leading-[1.05] text-balance sm:text-4xl">
           {tr(flagship.title)}
         </h3>
         <p className="mt-3 text-sm text-ink-soft">

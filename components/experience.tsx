@@ -22,8 +22,8 @@ export function Experience() {
               <div className="flex items-center gap-2.5 md:block">
                 <p className="tnum text-sm font-semibold">{tr(role.period)}</p>
                 {role.current && (
-                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-ink md:mt-1.5 md:flex">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-teal" />
+                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-signal-ink md:mt-1.5 md:flex">
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
                     {tr(ui.statusLabels.building)}
                   </p>
                 )}
