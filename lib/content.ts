@@ -343,7 +343,7 @@ export const caseStudies: CaseStudy[] = [
       en: "Freelance, solo: data, search, cloud and MCP",
       fr: "Freelance, en solo : données, recherche, cloud et MCP",
     },
-    period: { en: "November 2026", fr: "Novembre 2026" },
+    period: { en: "October – November 2026", fr: "Octobre – novembre 2026" },
     status: "shipped",
     hook: {
       en: "Searching 1.8 million passages of Arabic case law by meaning, from a question asked in French.",
@@ -452,6 +452,246 @@ export const caseStudies: CaseStudy[] = [
           {
             en: "The code stays small enough for one person to read in full, with 38 unit tests.",
             fr: "Le code reste assez court pour être lu en entier par une seule personne, avec 38 tests unitaires.",
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Court-file tracking: when RAG is the wrong tool",
+          fr: "Suivi des dossiers judiciaires : quand le RAG n'est pas le bon outil",
+        },
+        points: [
+          {
+            en: "The firm also tracks court cases collected from the Moroccan courts portal: about 600,000 files, 1.5 million parties, 4.3 million procedure steps and the cassation appeals. This data is structured, not prose, so I did not embed it. I modelled it as relational tables with exact and fuzzy search.",
+            fr: "Le cabinet suit aussi les affaires collectées sur le portail des juridictions marocaines : environ 600 000 dossiers, 1,5 million de parties, 4,3 millions d'étapes de procédure et les pourvois en cassation. Ces données sont structurées, pas rédigées, je ne les ai donc pas vectorisées : je les ai modélisées en tables relationnelles avec recherche exacte et approchée.",
+          },
+          {
+            en: "Cleaning: the same court appeared under two names (archive import vs. live collection), and renamed courts under their old names. I found these by matching file numbers and registration dates, then merged about 26,000 duplicate files field by field, uniting their parties and steps.",
+            fr: "Nettoyage : une même juridiction apparaissait sous deux noms (import d'archive contre collecte en direct), et des juridictions renommées sous leur ancien nom. Je les ai repérées en croisant numéros de dossier et dates d'enregistrement, puis j'ai fusionné environ 26 000 dossiers en double champ par champ, en réunissant leurs parties et leurs étapes.",
+          },
+          {
+            en: "find_cases combines filters (party, role, lawyer, court, subject, procedure step, hearing dates as an agenda, cassation outcome) and returns either a page of files or statistics grouped by court, year, decision or lawyer. get_case returns one full file. Most queries answer in 0.03 to 2 seconds over 576,000 files, using trigram indexes on folded Arabic text.",
+            fr: "find_cases combine des filtres (partie, rôle, avocat, juridiction, objet, étape de procédure, dates d'audience comme agenda, issue de la cassation) et renvoie une page de dossiers ou des statistiques par juridiction, année, décision ou avocat. get_case renvoie un dossier complet. La plupart des requêtes répondent en 0,03 à 2 secondes sur 576 000 dossiers, grâce à des index trigrammes sur l'arabe normalisé.",
+          },
+          {
+            en: "Measured before deciding: a trigram index on procedure steps made rare-word searches 4× faster but slowed common ones by 50% and cost 239 MB, so I left it out. Round trip check: re-importing 2,000 loaded files reported 2,000 unchanged, which proved the import and the stored data match.",
+            fr: "Mesurer avant de décider : un index trigramme sur les étapes de procédure accélérait 4 fois les recherches de mots rares mais ralentissait de 50 % les mots courants et coûtait 239 Mo, je l'ai donc écarté. Vérification aller-retour : réimporter 2 000 dossiers déjà chargés a donné 2 000 « inchangés », preuve que l'import et les données stockées concordent.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "recruitment-ai",
+    domain: "agents",
+    client: { en: "Moroccan recruitment consultancy", fr: "Cabinet de recrutement marocain" },
+    role: {
+      en: "Freelance, sole engineer: design, build, deployment and client support",
+      fr: "Freelance, seul ingénieur : conception, développement, déploiement et support client",
+    },
+    period: { en: "October – November 2026", fr: "Octobre – novembre 2026" },
+    status: "shipped",
+    hook: {
+      en: "100,000 CVs searchable in plain language from Claude, and tender pre-selections where the AI reads but code decides.",
+      fr: "100 000 CV interrogeables en langage naturel depuis Claude, et des présélections d'appels d'offres où l'IA lit mais le code décide.",
+    },
+    title: {
+      en: "An AI CV search and pre-selection platform, served to Claude over MCP",
+      fr: "Une plateforme IA de recherche et de présélection de CV, servie à Claude via MCP",
+    },
+    problem: {
+      en: "The consultancy held about 100,000 candidate profiles in its applicant tracking system, with keyword-only search and CVs in every format: PDF, scans, Word, old office files. Consultants spent hours reading CVs by hand to build shortlists, and public tenders required a formal eligibility grid applied to every applicant, with one signed evaluation sheet per candidate.",
+      fr: "Le cabinet détenait environ 100 000 profils dans son logiciel de recrutement, avec une recherche par mots-clés uniquement et des CV dans tous les formats : PDF, scans, Word, anciens fichiers bureautiques. Les consultants passaient des heures à lire des CV pour construire leurs shortlists, et les appels d'offres publics imposaient d'appliquer une grille d'éligibilité formelle à chaque candidat, avec une fiche d'évaluation signée par candidat.",
+    },
+    approach: {
+      en: "A scraper copies every profile from the ATS and proves each query slice complete, since its API caps results at 5,000. Gemini reads each CV once in batch mode into a fixed JSON schema, and code, not the model, computes experience and seniority. Hybrid search (pgvector HNSW over several phrasings of the job, plus weighted keywords) is exposed to Claude through an MCP server with Microsoft 365 sign-in, and a Claude plugin bundles the consultants' daily workflows.",
+      fr: "Un scraper copie chaque profil du logiciel de recrutement et prouve que chaque tranche de requête est complète, son API plafonnant à 5 000 résultats. Gemini lit chaque CV une seule fois en mode batch selon un schéma JSON fixe, et c'est le code, pas le modèle, qui calcule l'expérience et la séniorité. Une recherche hybride (pgvector HNSW sur plusieurs formulations du poste, plus mots-clés pondérés) est exposée à Claude via un serveur MCP avec connexion Microsoft 365, et un plugin Claude regroupe les tâches quotidiennes des consultants.",
+    },
+    outcome: {
+      en: "About 100,000 profiles searchable in natural language from Claude. Shortlists and tender pre-selections that took hours of manual reading now take minutes, with a written reason for every decision. The same facts always give the same result, and every client rule is covered by automated tests (about 150).",
+      fr: "Environ 100 000 profils interrogeables en langage naturel depuis Claude. Les shortlists et présélections d'appels d'offres qui demandaient des heures de lecture prennent désormais quelques minutes, avec une justification écrite pour chaque décision. Les mêmes faits donnent toujours le même résultat, et chaque règle client est couverte par des tests automatisés (environ 150).",
+    },
+    stack: ["Python", "MCP", "Claude", "Vertex AI Gemini", "pgvector", "Cloud Run", "Entra ID OAuth"],
+    sections: [
+      {
+        title: { en: "From ATS to a searchable database", fr: "Du logiciel de recrutement à une base interrogeable" },
+        points: [
+          {
+            en: "Ingestion: the scraper slices queries around the 5,000-result cap and proves each slice complete. It runs a daily sync and a weekly reconcile, and stores files in write-once storage.",
+            fr: "Ingestion : le scraper découpe les requêtes autour du plafond de 5 000 résultats et prouve que chaque tranche est complète. Il tourne en synchronisation quotidienne avec une réconciliation hebdomadaire, et stocke les fichiers en stockage non modifiable.",
+          },
+          {
+            en: "CV reading: Gemini reads each CV once, in batch mode at half price, into a fixed schema: jobs with dates, education, skills, languages and a structured overview. Office files are converted to PDF with LibreOffice first.",
+            fr: "Lecture des CV : Gemini lit chaque CV une seule fois, en mode batch à moitié prix, selon un schéma fixe : postes avec dates, formation, compétences, langues et une synthèse structurée. Les fichiers bureautiques sont d'abord convertis en PDF avec LibreOffice.",
+          },
+          {
+            en: "Code over the model: years of experience, seniority and the keyword index are computed by code from the extracted dates, so results are repeatable.",
+            fr: "Le code plutôt que le modèle : années d'expérience, séniorité et index de mots-clés sont calculés par le code à partir des dates extraites, pour des résultats reproductibles.",
+          },
+          {
+            en: "Privacy by design: the overview used for similarity search holds no name, contact details, age, family situation, origin or photo, and search can never filter on these fields, in line with the Moroccan Labour Code and national data-protection rules.",
+            fr: "Confidentialité dès la conception : la synthèse utilisée pour la recherche par similarité ne contient ni nom, ni coordonnées, ni âge, ni situation familiale, ni origine, ni photo, et la recherche ne peut jamais filtrer sur ces champs, conformément au Code du travail marocain et aux règles nationales de protection des données.",
+          },
+        ],
+      },
+      {
+        title: { en: "Hybrid search, graded by Claude", fr: "Recherche hybride, évaluée par Claude" },
+        points: [
+          {
+            en: "Retrieval: vector search over several phrasings of the same job, combined with weighted and bonus keywords. It returns a 0–100 retrieval score and groups duplicate profiles.",
+            fr: "Recherche : recherche vectorielle sur plusieurs formulations du même poste, combinée à des mots-clés pondérés et des mots-clés bonus. Elle renvoie un score de 0 à 100 et regroupe les profils en double.",
+          },
+          {
+            en: "Grading: the MCP server only retrieves. Claude grades each candidate against a criteria grid the consultant confirms: explicit evidence, probable (to check in interview), or absent.",
+            fr: "Évaluation : le serveur MCP ne fait que chercher. Claude évalue chaque candidat selon une grille de critères validée par le consultant : preuve explicite, probable (à vérifier en entretien) ou absent.",
+          },
+          {
+            en: "Access control: consultants sign in with their Microsoft 365 account through OAuth on the MCP server. CV links are signed and expire. Every component has its own service account, secrets live in Secret Manager, and logs hold ids and counts, never candidate data.",
+            fr: "Contrôle d'accès : les consultants se connectent avec leur compte Microsoft 365 via OAuth sur le serveur MCP. Les liens vers les CV sont signés et expirent. Chaque composant a son propre compte de service, les secrets sont dans Secret Manager, et les journaux ne contiennent que des identifiants et des comptes, jamais de données candidat.",
+          },
+          {
+            en: "A Claude plugin gives consultants, with no technical setup, skills for candidate search with an Excel shortlist, finding a candidate by name, comparing candidates, interview preparation and the client-facing candidate sheet.",
+            fr: "Un plugin Claude donne aux consultants, sans aucune configuration technique, des skills pour la recherche de candidats avec shortlist Excel, la recherche par nom, la comparaison de candidats, la préparation d'entretien et la fiche candidat destinée au client.",
+          },
+        ],
+      },
+      {
+        title: { en: "Public-tender pre-selection: AI reads, code decides", fr: "Présélection d'appels d'offres : l'IA lit, le code décide" },
+        points: [
+          {
+            en: "For a national broadcaster's tender with 28 job offers, every applicant is checked against an official grid: diploma level, speciality, establishment and years of directly relevant experience.",
+            fr: "Pour l'appel d'offres d'un diffuseur national portant sur 28 postes, chaque candidat est vérifié selon une grille officielle : niveau de diplôme, spécialité, établissement et années d'expérience directement pertinente.",
+          },
+          {
+            en: "Claude extracts the facts from each CV, and a deterministic Python script applies the grid: Éligible, À vérifier or Non éligible. Doubt never rejects: an unclear case goes to À vérifier, and a diploma level must be proven by the title itself.",
+            fr: "Claude extrait les faits de chaque CV, et un script Python déterministe applique la grille : Éligible, À vérifier ou Non éligible. Le doute n'élimine jamais : un cas incertain passe en À vérifier, et un niveau de diplôme doit être prouvé par l'intitulé lui-même.",
+          },
+          {
+            en: "Outputs: an Excel file with every applicant and the reason for each decision, plus a one-page PDF evaluation sheet per candidate in the client's format, sorted into three folders.",
+            fr: "Livrables : un fichier Excel listant chaque candidat et la raison de chaque décision, plus une fiche d'évaluation PDF d'une page par candidat au format du client, rangée dans trois dossiers.",
+          },
+          {
+            en: "Human in the loop: consultants write an opinion on each À vérifier case. A second pass checks that the facts support each opinion, refuses the ones that don't, and moves each sheet to its final folder, which keeps an audit trail.",
+            fr: "Humain dans la boucle : les consultants donnent un avis sur chaque cas À vérifier. Une seconde passe vérifie que les faits soutiennent chaque avis, refuse ceux qui ne le sont pas, et déplace chaque fiche dans son dossier final, ce qui garde une piste d'audit.",
+          },
+        ],
+      },
+      {
+        title: { en: "Working with the client", fr: "Travailler avec le client" },
+        points: [
+          {
+            en: "Each client rule became a test and a dated entry in a decision log: how to count direct years, which related jobs count, how a diploma is proven.",
+            fr: "Chaque règle du client est devenue un test et une entrée datée dans un journal de décisions : comment compter les années directes, quels postes connexes comptent, comment un diplôme est prouvé.",
+          },
+          {
+            en: "Bugs traced to their cause: a technician without the required degree was selected for a two-year-degree role. I traced it to the diploma-level check and fixed it with a stricter rule.",
+            fr: "Des bugs remontés jusqu'à leur cause : un technicien sans le diplôme requis avait été retenu pour un poste exigeant un bac+2. J'ai remonté le problème jusqu'à la vérification du niveau de diplôme et l'ai corrigé avec une règle plus stricte.",
+          },
+          {
+            en: "Rollout: I removed the connector's approval prompts for the whole team by marking the read-only MCP tools and adjusting the organisation's tool settings.",
+            fr: "Déploiement : j'ai supprimé les demandes d'approbation du connecteur pour toute l'équipe en marquant les outils MCP en lecture seule et en ajustant les réglages d'outils de l'organisation.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "dentevo",
+    domain: "product",
+    client: "DentEvo",
+    role: {
+      en: "Full-stack developer at SFENOR Technologies, team of two: API, UI, WhatsApp agent, LLM integration",
+      fr: "Développeur full-stack chez SFENOR Technologies, équipe de deux : API, interface, agent WhatsApp, intégration LLM",
+    },
+    period: { en: "October – November 2026", fr: "Octobre – novembre 2026" },
+    status: "live",
+    hook: {
+      en: "A whole dental clinic on one screen, from the dental chart to the insurance claim form, with a WhatsApp agent that books patients.",
+      fr: "Tout un cabinet dentaire sur un seul écran, du schéma dentaire à la feuille de soins, avec un agent WhatsApp qui prend les rendez-vous.",
+    },
+    title: {
+      en: "A dental practice management platform for Morocco, self-hosted in Morocco",
+      fr: "Une plateforme de gestion de cabinet dentaire pour le Maroc, hébergée au Maroc",
+    },
+    problem: {
+      en: "Moroccan clinics juggle an old desktop tool, Excel sheets, paper and WhatsApp conversations. CNSS and CNOPS claim forms get rejected for missing details, unpaid balances are lost, and the front desk answers the same patient questions all day.",
+      fr: "Les cabinets marocains jonglent entre un vieux logiciel, des fichiers Excel, du papier et des conversations WhatsApp. Les feuilles de soins CNSS et CNOPS sont rejetées pour des informations manquantes, les impayés se perdent, et l'accueil répond toute la journée aux mêmes questions des patients.",
+    },
+    approach: {
+      en: "One system for the full chain: agenda, patient file with a 2D and 3D dental chart, phased treatment plans, quotes, billed acts and CNSS/CNOPS forms with the national nomenclature preloaded, without typing anything twice. On top, a WhatsApp agent books appointments straight into the agenda, reading real availability through MCP tools, and a self-hosted LLM (Atlasia AI Atlas) answers patients about their reservation and file.",
+      fr: "Un seul système pour toute la chaîne : agenda, dossier patient avec schéma dentaire 2D et 3D, plans de traitement par phases, devis, actes facturés et feuilles CNSS/CNOPS avec la nomenclature nationale préchargée, sans rien ressaisir. Par-dessus, un agent WhatsApp prend les rendez-vous directement dans l'agenda en lisant les vraies disponibilités via des outils MCP, et un LLM auto-hébergé (Atlasia AI Atlas) répond aux patients sur leur rendez-vous et leur dossier.",
+    },
+    outcome: {
+      en: "In production at app.dentevo.ma, in French, Arabic (right-to-left) and English. Patient data stays in Morocco on our own server: a self-hosted Mac Studio with Docker, router configuration, a reserved public IP and Certbot SSL, with no cloud provider.",
+      fr: "En production sur app.dentevo.ma, en français, en arabe (de droite à gauche) et en anglais. Les données patients restent au Maroc sur notre propre serveur : un Mac Studio auto-hébergé avec Docker, configuration du routeur, IP publique réservée et SSL Certbot, sans fournisseur cloud.",
+    },
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Docker", "WhatsApp API", "MCP", "Self-hosted LLM"],
+    sections: [
+      {
+        title: { en: "The desk and the agenda", fr: "Le bureau et l'agenda" },
+        points: [
+          {
+            en: "One screen gathers the clinic's day and the selected patient's file: appointments, waiting room, treatments, quotes, payments, prescriptions and documents open in windows, with no page changes.",
+            fr: "Un seul écran réunit la journée du cabinet et le dossier du patient sélectionné : rendez-vous, salle d'attente, soins, devis, paiements, ordonnances et documents s'ouvrent en fenêtres, sans changer de page.",
+          },
+          {
+            en: "One agenda column per practitioner, with working hours, absences, drag and drop, and a refusal of double bookings and closing hours. Live waiting room, waiting list and repeated appointments.",
+            fr: "Une colonne d'agenda par praticien, avec horaires, absences, glisser-déposer, et refus des doubles réservations et des heures de fermeture. Salle d'attente en direct, liste d'attente et rendez-vous récurrents.",
+          },
+          {
+            en: "Patient search that tolerates spelling variants (Mohamed or Mohammed, Ben or Bn), plus a health questionnaire the patient fills in on their phone in French or Arabic.",
+            fr: "Une recherche patient qui tolère les variantes d'orthographe (Mohamed ou Mohammed, Ben ou Bn), et un questionnaire de santé que le patient remplit sur son téléphone en français ou en arabe.",
+          },
+        ],
+      },
+      {
+        title: { en: "From dental chart to insurance claim", fr: "Du schéma dentaire à la feuille de soins" },
+        points: [
+          {
+            en: "FDI numbering, tooth faces and per-tooth history on a 2D and 3D chart. Phased treatment plans with variants generate the quote, printed or signed by the patient on a phone.",
+            fr: "Numérotation FDI, faces dentaires et historique par dent sur un schéma 2D et 3D. Les plans de traitement par phases, avec variantes, génèrent le devis, imprimé ou signé par le patient sur téléphone.",
+          },
+          {
+            en: "The CNSS and CNOPS nomenclature is preloaded (codes, key letters, coefficients), with the estimated insurance and patient shares on the quote, and an alert before a claim form would be rejected: missing X-ray, prior agreement or identifier, renewal too early.",
+            fr: "La nomenclature CNSS et CNOPS est préchargée (codes, lettres clés, coefficients), avec les parts assurance et patient estimées sur le devis, et une alerte avant qu'une feuille de soins ne soit rejetée : radio manquante, accord préalable ou identifiant absent, renouvellement trop tôt.",
+          },
+          {
+            en: "Payments by cash, card, cheque or transfer, split across acts, with numbered receipts in French or Arabic. A payment is never silently edited: a correction keeps the original. Reports show daily cash and the money to recover: unbilled treatments, unscheduled accepted quotes, old balances.",
+            fr: "Paiements en espèces, carte, chèque ou virement, répartis sur plusieurs actes, avec reçus numérotés en français ou en arabe. Un paiement n'est jamais modifié en silence : une correction garde l'original. Les rapports montrent la caisse du jour et l'argent à récupérer : soins non facturés, devis acceptés non planifiés, anciens impayés.",
+          },
+        ],
+      },
+      {
+        title: { en: "WhatsApp agent and AI", fr: "Agent WhatsApp et IA" },
+        points: [
+          {
+            en: "An AI agent on the WhatsApp API answers patients like a front-desk assistant and books reservations directly in the agenda.",
+            fr: "Un agent IA connecté à l'API WhatsApp répond aux patients comme un assistant d'accueil et réserve directement dans l'agenda.",
+          },
+          {
+            en: "The agent reads the database through MCP read tools, so it checks real availability and reads reservation data from the actual records rather than guessing.",
+            fr: "L'agent lit la base via des outils MCP en lecture, il vérifie donc les vraies disponibilités et lit les données de réservation dans les dossiers réels au lieu de deviner.",
+          },
+          {
+            en: "A self-hosted LLM (Atlasia AI Atlas), deployed on the same infrastructure, answers patients about their reservation and file.",
+            fr: "Un LLM auto-hébergé (Atlasia AI Atlas), déployé sur la même infrastructure, répond aux patients sur leur rendez-vous et leur dossier.",
+          },
+        ],
+      },
+      {
+        title: { en: "Security and self-hosting", fr: "Sécurité et auto-hébergement" },
+        points: [
+          {
+            en: "Role-based access: the secretary does not read clinical notes, and the clinic administrator sets rights per role and per person. MFA with an authenticator app.",
+            fr: "Accès par rôles : la secrétaire ne lit pas les notes cliniques, et l'administrateur du cabinet règle les droits par rôle et par personne. MFA avec application d'authentification.",
+          },
+          {
+            en: "Nothing changes silently: a note, payment or quote is corrected without overwriting the original, and the author stays visible. Support access to clinical data needs the clinic's time-limited authorization, and every access is logged.",
+            fr: "Rien ne change en silence : une note, un paiement ou un devis est corrigé sans écraser l'original, et l'auteur reste visible. L'accès du support aux données cliniques exige une autorisation limitée dans le temps du cabinet, et chaque accès est journalisé.",
+          },
+          {
+            en: "The full self-hosting chain with no cloud provider: router routing all incoming traffic to a Mac Studio in Morocco, a reserved public IP, Certbot SSL, Docker containers, and email through Google SMTP.",
+            fr: "Toute la chaîne d'auto-hébergement sans fournisseur cloud : routeur dirigeant tout le trafic entrant vers un Mac Studio au Maroc, IP publique réservée, SSL Certbot, conteneurs Docker et envoi d'emails via le SMTP Google.",
           },
         ],
       },
@@ -814,12 +1054,38 @@ export const roles: Role[] = [
     org: { en: "Moroccan law firm", fr: "Cabinet d'avocats marocain" },
     title: { en: "RAG & Cloud Engineer", fr: "Ingénieur RAG & cloud" },
     kind: { en: "Freelance, solo", fr: "Freelance, en solo" },
-    period: { en: "November 2026", fr: "Novembre 2026" },
+    period: { en: "October – November 2026", fr: "Octobre – novembre 2026" },
     summary: {
       en: "Built a semantic search service over 1.8 million passages of Moroccan law (legislation, 191,000 court decisions, doctrine, the firm's past arguments), mostly in Arabic, on the firm's own Google Cloud. Postgres with pgvector and an HNSW index answers in about 50ms in French or Arabic, alongside Arabic-normalized keyword search. Exposed to Claude as a remote MCP connector with six tools, including all-or-nothing data updates the lawyer triggers from Claude Desktop.",
       fr: "Service de recherche sémantique sur 1,8 million de passages de droit marocain (législation, 191 000 décisions de justice, doctrine, argumentaires du cabinet), majoritairement en arabe, sur le Google Cloud du cabinet. Postgres avec pgvector et un index HNSW répond en 50 ms environ en français ou en arabe, avec une recherche par mots-clés sur texte arabe normalisé. Exposé à Claude comme connecteur MCP distant à six outils, dont des mises à jour tout-ou-rien que l'avocat déclenche depuis Claude Desktop.",
     },
     stack: ["Python", "PostgreSQL", "pgvector", "Cloud Run", "Vertex AI", "MCP"],
+  },
+  {
+    id: "recruitment-ai",
+    domain: "agents",
+    org: { en: "Moroccan recruitment consultancy", fr: "Cabinet de recrutement marocain" },
+    title: { en: "AI & Backend Engineer", fr: "Ingénieur IA & backend" },
+    kind: { en: "Freelance, solo", fr: "Freelance, en solo" },
+    period: { en: "October – November 2026", fr: "Octobre – novembre 2026" },
+    summary: {
+      en: "Built an AI CV search and pre-selection platform over about 100,000 candidate profiles. Gemini extracts each CV in batch into a fixed schema, hybrid search runs on pgvector, and Claude reaches it through an MCP server with Microsoft 365 sign-in and a plugin of consultant skills. For public tenders, Claude reads the CVs and a deterministic script applies the eligibility grid, producing an Excel report and one PDF evaluation sheet per candidate. About 150 tests encode the client's rules.",
+      fr: "Plateforme IA de recherche et de présélection de CV sur environ 100 000 profils. Gemini extrait chaque CV en batch selon un schéma fixe, la recherche hybride tourne sur pgvector, et Claude y accède via un serveur MCP avec connexion Microsoft 365 et un plugin de skills pour les consultants. Pour les appels d'offres publics, Claude lit les CV et un script déterministe applique la grille d'éligibilité, avec un rapport Excel et une fiche d'évaluation PDF par candidat. Environ 150 tests encodent les règles du client.",
+    },
+    stack: ["Python", "MCP", "Claude", "Gemini", "pgvector", "Cloud Run", "Entra ID"],
+  },
+  {
+    id: "dentevo",
+    domain: "product",
+    org: { en: "SFENOR Technologies · DentEvo", fr: "SFENOR Technologies · DentEvo" },
+    title: { en: "Full-stack Developer", fr: "Développeur full-stack" },
+    kind: { en: "Team of two developers", fr: "Équipe de deux développeurs" },
+    period: { en: "October – November 2026", fr: "Octobre – novembre 2026" },
+    summary: {
+      en: "Built DentEvo, a dental practice management platform for Morocco now live at app.dentevo.ma: agenda, patient file with a 2D/3D dental chart, treatment plans and quotes, CNSS/CNOPS claim forms, payments with an audit trail, and reporting, in French, Arabic and English. Added a WhatsApp agent that books appointments through MCP read tools and a self-hosted LLM, on a Mac Studio self-hosted in Morocco.",
+      fr: "Construction de DentEvo, une plateforme de gestion de cabinet dentaire pour le Maroc, en ligne sur app.dentevo.ma : agenda, dossier patient avec schéma dentaire 2D/3D, plans de traitement et devis, feuilles CNSS/CNOPS, paiements avec piste d'audit et reporting, en français, arabe et anglais. Ajout d'un agent WhatsApp qui prend les rendez-vous via des outils MCP en lecture et d'un LLM auto-hébergé, sur un Mac Studio hébergé au Maroc.",
+    },
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Docker", "WhatsApp API"],
   },
   {
     id: "seement",
