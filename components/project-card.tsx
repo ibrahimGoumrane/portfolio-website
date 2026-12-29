@@ -19,7 +19,7 @@ export function ProjectCard({
   const { tr } = useLanguage();
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border-2 border-rule bg-paper transition-colors duration-200 hover:border-ink">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-paper transition-colors duration-200 hover:border-signal">
       {/* A thumbnail means there is a real demo behind it; it doubles as the play control */}
       {project.image && project.videoUrl && (
         <button
@@ -39,7 +39,7 @@ export function ProjectCard({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
             className="object-cover object-top"
           />
-          <span className="absolute bottom-3 left-3 grid size-11 place-items-center rounded-full bg-signal text-ink transition-transform duration-200 group-hover:scale-110">
+          <span className="absolute bottom-3 left-3 grid size-11 place-items-center rounded-full bg-signal text-white transition-transform duration-200 group-hover:scale-110">
             <Play className="size-4 translate-x-px" />
           </span>
         </button>

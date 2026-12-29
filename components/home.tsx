@@ -1,27 +1,32 @@
 "use client";
 
+import { useLanguage } from "@/lib/language-context";
+import { ui } from "@/lib/content";
 import { Hero, SystemMap } from "./hero";
-import { Section } from "./primitives";
+import { Section, SectionHeading } from "./primitives";
 import { Work } from "./work";
 import { Offers } from "./offers";
 import { Testimonials } from "./testimonials";
-import { Experience } from "./experience";
+import { About } from "./about";
 import { Projects } from "./projects";
-import { Toolbox } from "./stack";
+import { Writing } from "./writing";
 
 export function Home() {
+  const { tr } = useLanguage();
+
   return (
     <>
       <Hero />
       <Work />
       <Offers />
-      <Section id="system" bleed="border-t border-rule">
+      <Section id="system" bleed="graph-paper border-t border-rule">
+        <SectionHeading index={tr(ui.eyebrows.how)} title={tr(ui.sections.how)} />
         <SystemMap />
       </Section>
       <Testimonials />
-      <Experience />
+      <About />
       <Projects />
-      <Toolbox />
+      <Writing />
     </>
   );
 }

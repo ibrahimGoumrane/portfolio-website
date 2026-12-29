@@ -62,7 +62,7 @@ export function ArticlePage({ slug }: { slug: string }) {
         <div className="mt-14 flex flex-wrap gap-3 border-t border-rule pt-8">
           <a
             href={`mailto:${identity.email}`}
-            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-signal px-5 py-3 text-base font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-white"
+            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-signal px-5 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-ink hover:text-white"
           >
             {tr(ui.similarProject)}
           </a>
