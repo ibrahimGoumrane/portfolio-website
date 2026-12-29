@@ -2,42 +2,23 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
-import { caseStudies, domains, flagship, search, ui, type Domain } from "@/lib/content";
+import { caseStudies, flagship, ui } from "@/lib/content";
 import { articlePath, casePath } from "@/lib/routes";
 import { articles } from "@/lib/articles";
-import { DomainTag, Section, SectionHeading, StackList, StatusBadge } from "./primitives";
+import { DomainTag, Section, SectionHeading, StackList, StatusBadge, domainStyle } from "./primitives";
 
 export function Work() {
   const { tr } = useLanguage();
 
   return (
     <Section id="work">
-      <SectionHeading
-        index={tr(ui.eyebrows.work)}
-        title={tr(ui.sections.work)}
-        lede={tr(ui.sections.workLede)}
-      />
+      <SectionHeading title={tr(ui.sections.work)} lede={tr(ui.sections.workLede)} />
       <Featured />
-      <CaseGrid />
+      <CaseList />
     </Section>
-  );
-}
-
-/** "Read the full case study" with an arrow, as a text link in the accent colour. */
-export function CaseLink({ slug, title }: { slug: string; title: string }) {
-  const { language, tr } = useLanguage();
-  return (
-    <Link
-      href={casePath(language, slug)}
-      className="inline-flex min-h-11 items-center gap-2 font-semibold text-signal-ink underline-offset-4 hover:underline"
-    >
-      {tr(ui.readCaseStudy)}
-      <span className="sr-only">: {title}</span>
-      <ArrowRight className="size-4" aria-hidden="true" />
-    </Link>
   );
 }
 
@@ -45,120 +26,198 @@ export function CaseLink({ slug, title }: { slug: string; title: string }) {
 /* Featured: the OCP graduation project                                */
 /* ------------------------------------------------------------------ */
 
+/** Link to a case study's own page. */
+export function CaseLink({ slug, title }: { slug: string; title: string }) {
+  const { language, tr } = useLanguage();
+  return (
+    <Link
+      href={casePath(language, slug)}
+      className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-signal hover:text-ink"
+    >
+      {tr(ui.readCaseStudy)}
+      <span className="sr-only">: {title}</span>
+    </Link>
+  );
+}
+
 function Featured() {
   const { tr } = useLanguage();
+  const s = domainStyle.agents;
 
   return (
-    <article className="flex flex-wrap gap-8 rounded-[18px] border border-rule bg-paper p-6 transition-colors duration-200 hover:border-signal sm:p-8">
-      <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-4">
+    <article className="overflow-hidden rounded-2xl border border-rule bg-paper">
+      <div className="border-b border-rule px-5 py-6 sm:px-8 sm:py-8">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-xs font-medium text-white">
+          <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-white">
             {tr(ui.featured)}
           </span>
           <DomainTag domain="agents" />
           <StatusBadge status="live" />
         </div>
-        <p className="font-mono text-[0.8125rem] text-ink-soft">
-          {flagship.client} · {tr(flagship.period)}
+        <h3 className="wide mt-5 max-w-[26ch] text-3xl leading-[1.05] text-balance sm:text-4xl">
+          {tr(flagship.title)}
+        </h3>
+        <p className="mt-3 text-sm text-ink-soft">
+          <span className="font-semibold text-ink">{flagship.client}</span>, {tr(flagship.role)},{" "}
+          {tr(flagship.period)}. {tr(flagship.clientNote)}
         </p>
-        <h3 className="wide text-[1.75rem] leading-tight text-balance">{tr(flagship.title)}</h3>
-        <p className="text-base leading-relaxed text-ink-soft sm:text-[1.0625rem]">
-          {tr(flagship.hook)} {tr(flagship.clientNote)}
-        </p>
-        <h4 className="sr-only">{tr(ui.stackLabel)}</h4>
-        <StackList items={flagship.stack} />
-        <div>
-          <CaseLink slug={flagship.id} title={tr(flagship.title)} />
-        </div>
+      </div>
+
+      <div className="grid gap-px bg-rule md:grid-cols-3">
+        {[
+          { label: ui.theProblem, body: flagship.problem },
+          { label: ui.theApproach, body: flagship.approach },
+          { label: ui.theOutcome, body: flagship.outcome },
+        ].map((block, i) => (
+          <div key={i} className="bg-paper px-5 py-5 sm:px-8 md:px-6">
+            <h4 className={cn("text-sm font-bold", s.ink)}>{tr(block.label)}</h4>
+            <p className="mt-2 text-sm leading-relaxed">{tr(block.body)}</p>
+          </div>
+        ))}
       </div>
 
       {/* The pipeline is a real sequence, so it is numbered */}
-      <div className="min-w-0 flex-[1_1_20rem]">
-        <h4 className="mb-3 font-mono text-[0.8125rem] text-ink-soft uppercase">{tr(ui.architecture)}</h4>
-        <ol className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2">
+      <div className="border-t border-rule px-5 py-6 sm:px-8">
+        <h4 className="text-sm font-bold">{tr(ui.architecture)}</h4>
+        <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
           {flagship.pipeline.map((node) => (
-            <li key={node.step} className="rounded-[10px] border border-rule bg-canvas px-3 py-2.5">
-              <span className="tnum mr-1.5 font-mono text-xs text-signal-ink">{node.step}</span>
-              <span className="text-[0.95rem] font-medium">{tr(node.label)}</span>
-              <span className="sr-only">: {tr(node.detail)}</span>
+            <li key={node.step} className="rounded-lg border border-rule bg-paper p-3">
+              <span className={cn("tnum text-xs font-bold", s.ink)}>{Number(node.step)}</span>
+              <p className="mt-1 text-sm font-semibold">{tr(node.label)}</p>
+              <p className="mt-1 text-xs leading-snug text-ink-soft">{tr(node.detail)}</p>
             </li>
           ))}
         </ol>
+
+        <details className="group mt-6 rounded-lg border border-rule">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+            {tr(ui.readDecisions)}
+            <Plus className="size-4 group-open:hidden" aria-hidden="true" />
+            <Minus className="hidden size-4 group-open:block" aria-hidden="true" />
+          </summary>
+          <div className="grid gap-5 border-t border-rule px-4 py-5 md:grid-cols-3">
+            {flagship.decisions.map((decision, i) => (
+              <div key={i}>
+                <p className="text-sm font-bold text-balance">{tr(decision.title)}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{tr(decision.body)}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <div className="mt-5">
+          <h4 className="sr-only">{tr(ui.stackLabel)}</h4>
+          <StackList items={flagship.stack} />
+        </div>
+
+        <div className="mt-6">
+          <CaseLink slug={flagship.id} title={tr(flagship.title)} />
+        </div>
       </div>
     </article>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Client case studies: filter chips over a grid of cards              */
+/* Client case studies, as an accordion                                */
 /* ------------------------------------------------------------------ */
 
-function CaseGrid() {
+function CaseList() {
   const { language, tr } = useLanguage();
-  const [kind, setKind] = useState<Domain | "all">("all");
-
-  const counts = (Object.keys(domains) as Domain[])
-    .map((domain) => ({ domain, count: caseStudies.filter((c) => c.domain === domain).length }))
-    .filter((c) => c.count > 0);
-  const shown = caseStudies.filter((c) => kind === "all" || c.domain === kind);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div className="mt-8">
-      <div role="group" aria-label={tr(search.filterLabel)} className="flex flex-wrap gap-2">
-        {[{ domain: "all" as const, count: caseStudies.length }, ...counts].map(({ domain, count }) => {
-          const active = kind === domain;
-          return (
-            <button
-              key={domain}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setKind(domain)}
-              className={cn(
-                "min-h-11 cursor-pointer rounded-full border px-4 text-[0.95rem] font-medium transition-colors duration-200 [touch-action:manipulation]",
-                active ? "border-ink bg-ink text-white" : "border-rule bg-canvas text-ink hover:border-ink"
-              )}
-            >
-              {domain === "all" ? tr(search.all) : tr(domains[domain])}{" "}
-              <span className="font-mono text-xs opacity-85">{count}</span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="mt-8 space-y-3">
+      {caseStudies.map((study) => {
+        const isOpen = openId === study.id;
+        const panelId = `case-${study.id}-panel`;
+        const buttonId = `case-${study.id}-button`;
+        const s = domainStyle[study.domain];
 
-      <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-4">
-        {shown.map((study) => (
-          <li
+        return (
+          <article
             key={study.id}
-            className="flex flex-col gap-3 rounded-2xl border border-rule bg-paper p-5 transition-colors duration-200 hover:border-signal sm:p-6"
+            className={cn(
+              "overflow-hidden rounded-xl border-2 border-l-8 bg-paper transition-colors duration-200",
+              s.border,
+              isOpen ? "" : "border-t-rule border-r-rule border-b-rule"
+            )}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <DomainTag domain={study.domain} />
-              <StatusBadge status={study.status} />
-            </div>
-            <p className="text-[0.8125rem] text-ink-soft">
-              {tr(study.client)} · {tr(study.period)}
-            </p>
-            <h3 className="semi-wide text-xl leading-snug font-bold text-balance">{tr(study.title)}</h3>
-            <p className="text-[0.95rem] leading-relaxed text-ink-soft">{tr(study.hook)}</p>
-            <h4 className="sr-only">{tr(ui.stackLabel)}</h4>
-            <StackList items={study.stack.slice(0, 4)} />
-            <div className="mt-auto flex flex-wrap gap-x-5 pt-1">
-              <CaseLink slug={study.id} title={tr(study.title)} />
-              {articles
-                .filter((a) => a.caseSlug === study.id)
-                .map((a) => (
-                  <Link
-                    key={a.slug}
-                    href={articlePath(language, a.slug)}
-                    className="inline-flex min-h-11 items-center font-semibold text-ink underline-offset-4 hover:underline"
-                  >
-                    {tr(ui.readArticle)}
-                  </Link>
+            <h3>
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpenId(isOpen ? null : study.id)}
+                className="group flex w-full cursor-pointer items-start gap-4 px-4 py-5 text-left sm:px-6 [touch-action:manipulation]"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-bold">{tr(study.client)}</span>
+                    <DomainTag domain={study.domain} />
+                    <StatusBadge status={study.status} />
+                    <span className="text-xs text-ink-soft">{tr(study.period)}</span>
+                  </span>
+                  <span className="semi-wide mt-3 block max-w-[60ch] text-lg leading-snug font-bold text-balance">
+                    {tr(study.hook)}
+                  </span>
+                  <span className="mt-1.5 block text-sm text-ink-soft">{tr(study.title)}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-0.5 grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-200",
+                    isOpen ? cn(s.fill, s.onFill) : "bg-muted text-ink group-hover:bg-ink group-hover:text-white"
+                  )}
+                >
+                  {isOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                </span>
+              </button>
+            </h3>
+
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              hidden={!isOpen}
+              className="px-4 pb-6 sm:px-6"
+            >
+              <div className="grid gap-5 border-t border-rule pt-5 md:grid-cols-3">
+                {[
+                  { label: ui.theProblem, body: study.problem },
+                  { label: ui.theApproach, body: study.approach },
+                  { label: ui.theOutcome, body: study.outcome },
+                ].map((block, idx) => (
+                  <div key={idx}>
+                    <h4 className={cn("text-sm font-bold", s.ink)}>{tr(block.label)}</h4>
+                    <p className="mt-2 text-sm leading-relaxed">{tr(block.body)}</p>
+                  </div>
                 ))}
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <h4 className="sr-only">{tr(ui.stackLabel)}</h4>
+                <StackList items={study.stack} />
+                <p className="text-xs text-ink-soft">{tr(study.role)}</p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <CaseLink slug={study.id} title={tr(study.title)} />
+                {articles
+                  .filter((a) => a.caseSlug === study.id)
+                  .map((a) => (
+                    <Link
+                      key={a.slug}
+                      href={articlePath(language, a.slug)}
+                      className="inline-flex min-h-11 items-center rounded-lg border-2 border-ink px-4 text-sm font-semibold transition-colors duration-200 hover:bg-muted"
+                    >
+                      {tr(ui.readArticle)}
+                    </Link>
+                  ))}
+              </div>
             </div>
-          </li>
-        ))}
-      </ul>
+          </article>
+        );
+      })}
     </div>
   );
 }

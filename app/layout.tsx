@@ -1,24 +1,25 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { seo } from "@/lib/content";
 import { SITE_URL } from "@/lib/routes";
 import "./globals.css";
 
-// Space Grotesk for headlines, Inter for text, JetBrains Mono for small
-// labels, section numbers and figures.
-const spaceGrotesk = Space_Grotesk({
+// Instrument Serif for headlines, Inter Tight for text, JetBrains Mono
+// for the search box, scores and small labels.
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-space-grotesk",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const inter = Inter({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -48,14 +49,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   // No maximum-scale / user-scalable — pinch zoom stays available.
-  themeColor: "#ffffff",
+  themeColor: "#f3f3ef",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${instrument.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <body className="font-sans antialiased">
         {children}
         <Analytics />
