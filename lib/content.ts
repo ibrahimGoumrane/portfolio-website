@@ -1444,6 +1444,7 @@ export const contact = {
 export const ui = {
   nav: [
     { href: "#work", label: { en: "Work", fr: "Travaux" } as L },
+    { href: "#offers", label: { en: "Offers", fr: "Offres" } as L },
     { href: "#experience", label: { en: "Experience", fr: "Parcours" } as L },
     { href: "#projects", label: { en: "Projects", fr: "Projets" } as L },
     { href: "#toolbox", label: { en: "Tools", fr: "Outils" } as L },
@@ -1527,6 +1528,60 @@ export const ui = {
     en: "Built with Next.js and Tailwind CSS.",
     fr: "Construit avec Next.js et Tailwind CSS.",
   } as L,
+};
+
+/* ------------------------------------------------------------------ */
+/* Offers                                                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * What a client can buy. Prices are quoted per client after a call.
+ * Set BOOKING_URL to your calendar booking page; until then the button
+ * opens an email.
+ */
+export const BOOKING_URL = "";
+
+export const offers = {
+  title: { en: "Offers", fr: "Offres" } as L,
+  lede: {
+    en: "Every engagement starts with a free 30-minute call about your needs and budget, then a quote shaped to fit them.",
+    fr: "Chaque mission commence par un appel gratuit de 30 minutes sur vos besoins et votre budget, puis un devis adapté.",
+  } as L,
+  items: [
+    {
+      id: "cv-search",
+      name: { en: "AI CV search for recruitment firms", fr: "Recherche de CV par IA pour cabinets de recrutement" } as L,
+      body: {
+        en: "Search and pre-select candidates across your whole database, in plain language, right inside Claude.",
+        fr: "Chercher et présélectionner des candidats dans toute votre base, en langage courant, directement dans Claude.",
+      } as L,
+      price: { en: "Quote after a free 30-minute call", fr: "Devis après un appel gratuit de 30 minutes" } as L,
+      timing: { en: "About 2 weeks", fr: "Environ 2 semaines" } as L,
+    },
+    {
+      id: "rag",
+      name: { en: "RAG search over your documents", fr: "Recherche RAG dans vos documents" } as L,
+      body: {
+        en: "Legal, internal or technical documents, searchable in French or Arabic, with answers that cite their source.",
+        fr: "Documents juridiques, internes ou techniques, interrogeables en français ou en arabe, avec des réponses qui citent leur source.",
+      } as L,
+      price: { en: "Quote after a free 30-minute call", fr: "Devis après un appel gratuit de 30 minutes" } as L,
+      timing: { en: "Depends on the corpus", fr: "Selon le volume de documents" } as L,
+    },
+    {
+      id: "workshop",
+      name: { en: "AI workshop for your team", fr: "Atelier IA pour votre équipe" } as L,
+      body: {
+        en: "What AI can and can't do, how to write good requests, and a small hands-on project tied to your work.",
+        fr: "Ce que l'IA sait faire et ses limites, bien formuler ses demandes, et un petit projet pratique lié à votre métier.",
+      } as L,
+      price: { en: "Quote after a free 30-minute call", fr: "Devis après un appel gratuit de 30 minutes" } as L,
+      timing: { en: "Booked by date", fr: "Selon vos dates" } as L,
+    },
+  ],
+  priceLabel: { en: "Price", fr: "Prix" } as L,
+  timingLabel: { en: "Timing", fr: "Délai" } as L,
+  cta: { en: "Book a 30-minute call", fr: "Réserver un appel de 30 minutes" } as L,
 };
 
 /* ------------------------------------------------------------------ */
