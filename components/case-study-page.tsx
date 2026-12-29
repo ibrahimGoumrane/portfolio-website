@@ -125,12 +125,12 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         ))}
 
         {testimonial && (
-          <figure className="mb-12 rounded-2xl bg-ink p-6 text-white sm:p-8">
+          <figure className="brackets mb-12 rounded-2xl border border-rule bg-paper p-6 sm:p-8">
             <blockquote className="semi-wide text-lg leading-relaxed font-medium sm:text-xl">
               <p>{tr(testimonial.quote)}</p>
             </blockquote>
-            <figcaption className="mt-5 text-sm text-white/85">
-              <span className="block font-bold text-white">{tr(testimonial.source)}</span>
+            <figcaption className="mt-5 text-sm text-ink-soft">
+              <span className="block font-bold text-ink">{tr(testimonial.source)}</span>
               {language === "en" && <span className="italic">{tr(ui.translatedFromFrench)}</span>}
             </figcaption>
           </figure>
@@ -146,7 +146,7 @@ export function CaseStudyPage({ slug }: { slug: string }) {
         <div className="flex flex-wrap gap-3">
           <a
             href={`mailto:${identity.email}`}
-            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-signal px-5 py-3 text-base font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-white"
+            className="semi-wide inline-flex min-h-11 items-center rounded-lg bg-signal px-5 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-ink hover:text-white"
           >
             {tr(ui.similarProject)}
           </a>

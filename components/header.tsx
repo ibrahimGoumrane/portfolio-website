@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
-import { identity, ui } from "@/lib/content";
+import { BOOKING_URL, identity, ui } from "@/lib/content";
 import { homePath, switchLanguagePath } from "@/lib/routes";
 
 export function Header() {
@@ -67,21 +67,24 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
         scrolled || open
-          ? "border-b border-rule bg-paper/90 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          ? "border-rule bg-canvas/90 backdrop-blur-md"
+          : "border-transparent bg-canvas/70 backdrop-blur-sm"
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
         <Link href={home} className="flex items-center gap-2.5 rounded-md">
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center rounded-lg bg-signal font-mono text-sm font-bold text-ink"
+            className="grid size-9 place-items-center rounded-[10px] border-[1.5px] border-signal font-mono text-sm font-medium text-signal-ink"
           >
             {identity.initials}
           </span>
-          <span className="hidden text-sm font-semibold sm:inline">{identity.name}</span>
+          <span className="hidden flex-col leading-tight sm:flex">
+            <span className="semi-wide text-[0.95rem] font-bold">{identity.name}</span>
+            <span className="font-mono text-xs text-ink-soft">AI engineer · {tr(identity.location).split(",")[0]}</span>
+          </span>
           <span className="sr-only sm:hidden">{identity.name}</span>
         </Link>
 
@@ -96,7 +99,7 @@ export function Header() {
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-200",
-                      isActive ? "bg-ink text-white" : "text-ink-soft hover:text-ink"
+                      isActive ? "bg-signal-tint text-signal-ink" : "text-ink hover:bg-paper"
                     )}
                   >
                     {tr(item.label)}
@@ -113,17 +116,17 @@ export function Header() {
             hrefLang={otherLanguage}
             lang={otherLanguage}
             aria-label={tr(ui.toggleLanguage)}
-            className="inline-flex h-11 items-center rounded-lg border border-rule bg-paper px-3 text-xs font-semibold text-ink-soft uppercase transition-colors duration-200 hover:border-ink hover:text-ink"
+            className="inline-flex h-11 min-w-11 items-center justify-center rounded-[10px] border border-rule bg-canvas px-3 font-mono text-xs font-medium text-ink uppercase transition-colors duration-200 hover:border-ink"
           >
             {otherLanguage}
           </Link>
 
           <a
-            href={identity.cv}
-            download="Ibrahim_Goumrane_CV.pdf"
-            className="hidden h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-signal hover:text-ink sm:inline-flex"
+            href={BOOKING_URL || navHref("#contact")}
+            {...(BOOKING_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="hidden h-11 items-center rounded-[10px] bg-signal px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ink sm:inline-flex"
           >
-            {tr(ui.downloadCvLong)}
+            {tr(ui.bookCall)}
           </a>
 
           <button
@@ -133,7 +136,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? tr(ui.closeMenu) : tr(ui.openMenu)}
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-rule bg-paper text-ink lg:hidden [touch-action:manipulation]"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-[10px] border border-rule bg-canvas text-ink lg:hidden [touch-action:manipulation]"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" />
@@ -145,7 +148,7 @@ export function Header() {
       </div>
 
       {/* Mobile sheet */}
-      <div id="mobile-nav" hidden={!open} className="border-t border-rule bg-paper lg:hidden">
+      <div id="mobile-nav" hidden={!open} className="border-t border-rule bg-canvas lg:hidden">
         <nav aria-label="Primary (mobile)" className="px-4 py-4 sm:px-8">
           <ul className="flex flex-col">
             {ui.nav.map((item) => (
@@ -153,7 +156,7 @@ export function Header() {
                 <a
                   href={navHref(item.href)}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-md px-2 text-base font-medium text-ink hover:bg-muted"
+                  className="flex min-h-12 items-center rounded-md px-2 text-base font-medium text-ink hover:bg-paper"
                 >
                   {tr(item.label)}
                 </a>
@@ -164,7 +167,7 @@ export function Header() {
             <a
               href={identity.cv}
               download="Ibrahim_Goumrane_CV.pdf"
-              className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center rounded-lg bg-signal px-4 text-sm font-semibold text-white"
             >
               {tr(ui.downloadCvLong)}
             </a>
