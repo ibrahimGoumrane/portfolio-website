@@ -4,7 +4,6 @@ import type React from "react";
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
 import { domains, hero, identity, metrics, search, systemMap, type Domain } from "@/lib/content";
@@ -94,7 +93,9 @@ export function Hero() {
 
   return (
     <section id="top" className="graph-paper relative border-b border-rule">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-28 pb-16 sm:px-8 md:pt-32 md:pb-20 lg:px-10">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-24 pb-14 sm:px-8 md:pt-28 md:pb-16 lg:px-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+        <div>
         <p className="inline-flex items-center gap-2 font-mono text-xs text-ink-soft sm:text-sm">
           <span aria-hidden="true" className="size-2 rounded-full bg-signal" />
           {tr(hero.status)} · {tr(identity.location)}
@@ -105,8 +106,22 @@ export function Hero() {
         </h1>
 
         <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-ink-soft sm:text-lg">{tr(hero.lede)}</p>
+        </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        {/* Portrait, on the first screen beside the headline */}
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-2xl border-[1.5px] border-ink bg-paper shadow-[6px_6px_0_var(--ink)] sm:max-w-xs lg:max-w-none">
+          <Image
+            src="/main.jpeg"
+            alt={tr(hero.portraitAlt)}
+            fill
+            priority
+            sizes="(max-width: 1024px) 320px, 320px"
+            className="object-cover object-[50%_30%]"
+          />
+        </div>
+        </div>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
           <div>
             {/* The search box */}
             <form
@@ -114,7 +129,6 @@ export function Hero() {
               onSubmit={(e) => e.preventDefault()}
               className="flex items-center gap-3 rounded-2xl border-[1.5px] border-ink bg-paper px-4 py-3.5 shadow-[6px_6px_0_var(--ink)] focus-within:shadow-[6px_6px_0_var(--signal)] sm:px-5 sm:py-4"
             >
-              <Search className="size-5 shrink-0" aria-hidden="true" />
               <label htmlFor="work-search" className="hidden shrink-0 font-mono text-base text-ink-soft sm:block">
                 {tr(search.prompt)}
               </label>
@@ -223,22 +237,12 @@ export function Hero() {
               href="#work"
               className="mt-5 inline-flex min-h-11 items-center font-mono text-sm font-bold decoration-signal decoration-2 underline-offset-4 hover:underline"
             >
-              {tr(search.seeAll).replace("{n}", String(allCases.length))} ↓
+              {tr(search.seeAll).replace("{n}", String(allCases.length))}
             </a>
           </div>
 
           {/* About this index */}
           <aside className="flex flex-col gap-4">
-            <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-2xl border-[1.5px] border-ink bg-paper lg:max-w-none">
-              <Image
-                src="/main.jpeg"
-                alt={tr(hero.portraitAlt)}
-                fill
-                priority
-                sizes="(max-width: 1024px) 320px, 320px"
-                className="object-cover"
-              />
-            </div>
             <div className="flex flex-col gap-5 rounded-2xl bg-ink p-6 text-white">
               <p className="font-mono text-xs text-white/60">{search.statsTitle}</p>
               <dl className="flex flex-col gap-5">
@@ -253,7 +257,7 @@ export function Hero() {
                 href="#contact"
                 className="inline-flex min-h-11 items-center justify-center rounded-lg bg-signal px-4 font-semibold text-ink transition-colors duration-200 hover:bg-white"
               >
-                {tr(search.startProject)} →
+                {tr(search.startProject)}
               </a>
               <a
                 href={`mailto:${identity.email}`}
@@ -304,8 +308,7 @@ export function SystemMap() {
                     </li>
                   ))}
                 </ol>
-                <p className={cn("flex items-start gap-2 px-4 py-3 text-sm font-medium", s.tint, s.ink)}>
-                  <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <p className={cn("px-4 py-3 text-sm font-medium", s.tint, s.ink)}>
                   {tr(stage.proof)}
                 </p>
               </article>
@@ -333,8 +336,7 @@ export function SystemMap() {
             </li>
           ))}
         </ul>
-        <p className={cn("flex items-center gap-2 text-sm font-medium sm:ml-auto", base.ink)}>
-          <Check className="size-4 shrink-0" aria-hidden="true" />
+        <p className={cn("text-sm font-medium sm:ml-auto", base.ink)}>
           {tr(systemMap.base.proof)}
         </p>
       </div>
@@ -362,7 +364,7 @@ function EndNode({
   );
 }
 
-/** Connector: points down on narrow screens, right on wide ones. */
+/** Connector: a plain line, vertical on narrow screens, horizontal on wide ones. */
 function Wire({ style }: { style: React.CSSProperties }) {
   return (
     <div aria-hidden="true" className="grid h-8 place-items-center lg:h-auto">
@@ -376,8 +378,7 @@ function Wire({ style }: { style: React.CSSProperties }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path pathLength={1} d="M3 6H35" />
-        <path pathLength={1} d="M30 1.5L35.5 6L30 10.5" />
+        <path pathLength={1} d="M3 6H37" />
       </svg>
     </div>
   );

@@ -67,7 +67,7 @@ export function Section({
     <section id={id} className={cn("relative scroll-mt-20", bleed)}>
       <div
         className={cn(
-          "mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 md:py-24 lg:px-10",
+          "mx-auto w-full max-w-6xl px-4 py-14 sm:px-8 md:py-20 lg:px-10",
           className
         )}
       >
@@ -79,7 +79,7 @@ export function Section({
 
 export function SectionHeading({ title, lede }: { title: string; lede?: string }) {
   return (
-    <header className="mb-10 max-w-2xl md:mb-12">
+    <header className="mb-8 max-w-2xl md:mb-10">
       <h2 className="wide text-4xl leading-[1.02] text-balance sm:text-5xl">
         {title}
       </h2>
