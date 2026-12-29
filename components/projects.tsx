@@ -20,12 +20,8 @@ export function Projects() {
   }, []);
 
   return (
-    <Section id="projects" bleed="border-t border-rule">
-      <SectionHeading
-        index={tr(ui.eyebrows.projects)}
-        title={tr(ui.sections.projects)}
-        lede={tr(ui.sections.projectsLede)}
-      />
+    <Section id="projects">
+      <SectionHeading title={tr(ui.sections.projects)} lede={tr(ui.sections.projectsLede)} />
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {withDemo.map((project) => (
@@ -46,7 +42,7 @@ export function Projects() {
         onClick={() => setShowAll((v) => !v)}
         aria-expanded={showAll}
         aria-controls="more-projects"
-        className="mt-8 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-rule px-5 text-sm font-semibold transition-colors duration-200 hover:border-ink [touch-action:manipulation]"
+        className="mt-8 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-ink px-5 text-sm font-semibold transition-colors duration-200 hover:bg-stone-tint [touch-action:manipulation]"
       >
         {showAll ? (
           <Minus className="size-4" aria-hidden="true" />

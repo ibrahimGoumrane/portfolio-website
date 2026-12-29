@@ -4,40 +4,28 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ------------------------------------------------------------------
-   White, futuristic, simple. A white page, pale blue-grey panels,
-   near-black ink and one deep teal accent. Every text colour here
-   passes WCAG AA (4.5:1) on both the page and the panels.
+   "The search box": the page reads like a search engine over my work.
+   Warm grey paper, white result cards, near-black ink and one signal
+   orange. Kinds of work are told apart by their label, not by colour.
 
-     signal      — fills (buttons); text on it is white
-     signal-ink  — teal text and links on white or panel
-     signal-tint — pale teal behind tags
-     rag/agents/cloud/product — one colour per kind of work, always
-                   shown next to its name, never alone
+     signal      — fills and highlights; text on it is ink, never white
+     signal-ink  — orange text on paper or white (≥ 4.5:1)
+     stone       — quiet neutral panels and markers
    ------------------------------------------------------------------ */
 :root {
-  --canvas: #ffffff;
-  --paper: #f5f8fb;
-  --ink: #0a0e14;
-  --ink-soft: #475467;
-  --rule: #d6dde6;
-  --grid: rgba(0, 112, 138, 0.07);
+  --canvas: #f3f3ef;
+  --paper: #ffffff;
+  --ink: #121212;
+  --ink-soft: #55554f;
+  --rule: #d6d6cf;
 
-  --signal: #00708a;
-  --signal-ink: #00708a;
-  --signal-tint: #e0f3f7;
+  --signal: #e8441a;
+  --signal-ink: #b3330e;
+  --signal-tint: #ffe3d7;
 
-  --stone: #3a4556;
-  --stone-ink: #475467;
-  --stone-tint: #e6ecf3;
-
-  --rag: #00708a;
-  --rag-tint: #e0f3f7;
-  --agents: #5b3fd9;
-  --agents-tint: #ece8fd;
-  --cloud: #8a5a00;
-  --cloud-tint: #fbf0d9;
-  --product: #0f7b4a;
-  --product-tint: #e2f5ea;
+  --stone: #3f3f3a;
+  --stone-ink: #4a4a44;
+  --stone-tint: #e8e8e2;
 
   /* shadcn token names, mapped onto the palette above */
   --background: var(--canvas);
@@ -80,9 +68,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
 
   --color-canvas: var(--canvas);
 
@@ -97,15 +85,6 @@
   --color-stone: var(--stone);
   --color-stone-ink: var(--stone-ink);
   --color-stone-tint: var(--stone-tint);
-
-  --color-rag: var(--rag);
-  --color-rag-tint: var(--rag-tint);
-  --color-agents: var(--agents);
-  --color-agents-tint: var(--agents-tint);
-  --color-cloud: var(--cloud);
-  --color-cloud-tint: var(--cloud-tint);
-  --color-product: var(--product);
-  --color-product-tint: var(--product-tint);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -178,69 +157,20 @@ html {
    Utilities
    ------------------------------------------------------------------ */
 
-/* Display headlines: Space Grotesk, bold, slightly tightened. */
+/* Display headlines: Instrument Serif has one weight, so this overrides
+   any bold utility (unlayered CSS wins over Tailwind's layers). */
 .wide {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-.semi-wide {
-  font-family: var(--font-display);
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
+.semi-wide {
+  letter-spacing: -0.012em;
+}
 
-/* The header band of the home, case and article pages: a faint teal grid */
+/* The header band of the home, case and article pages */
 .graph-paper {
   background-color: var(--canvas);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Section eyebrow: "01 / WORK" */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  color: var(--signal-ink);
-}
-
-/* Corner brackets on the hero panel and the contact panel */
-.brackets {
-  position: relative;
-}
-.brackets::before,
-.brackets::after {
-  content: "";
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  pointer-events: none;
-}
-.brackets::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--signal);
-  border-left: 2px solid var(--signal);
-  border-top-left-radius: inherit;
-}
-.brackets::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--signal);
-  border-right: 2px solid var(--signal);
-  border-bottom-right-radius: inherit;
-}
-
-/* The "available" dot breathes, unless motion is reduced */
-@keyframes pulse-dot {
-  50% {
-    opacity: 0.35;
-  }
-}
-.pulse-dot {
-  animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
 /* Search-result highlights */
@@ -294,7 +224,6 @@ mark {
   html {
     scroll-behavior: auto;
   }
-  .pulse-dot,
   .map-node,
   .map-wire path {
     animation: none;

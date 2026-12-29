@@ -103,47 +103,10 @@ export const hero = {
   } as L,
   primaryCta: { en: "See selected work", fr: "Voir les travaux" } as L,
   secondaryCta: { en: "Get in touch", fr: "Me contacter" } as L,
-  callCta: { en: "Book a free 30-minute call", fr: "Réserver un appel gratuit de 30 minutes" } as L,
   portraitAlt: {
     en: "Portrait of Ibrahim Goumrane",
     fr: "Portrait d'Ibrahim Goumrane",
   } as L,
-};
-
-/** The hero's panel: three systems in production, with their numbers. */
-export const productionPanel = {
-  title: "in_production.log",
-  count: { en: "3 systems", fr: "3 systèmes" } as L,
-  label: { en: "Systems in production", fr: "Systèmes en production" } as L,
-  rows: [
-    {
-      domain: "retrieval" as Domain,
-      tag: { en: "Legal RAG · Moroccan law firm", fr: "RAG juridique · cabinet d'avocats marocain" } as L,
-      value: { en: "1.8M passages", fr: "1,8 M de passages" } as L,
-      detail: {
-        en: "Searched by meaning in about 50 ms, in French or Arabic",
-        fr: "Recherche par le sens en 50 ms environ, en français ou en arabe",
-      } as L,
-    },
-    {
-      domain: "agents" as Domain,
-      tag: { en: "CV search · recruitment consultancy", fr: "Recherche de CV · cabinet de recrutement" } as L,
-      value: { en: "~100,000 CVs", fr: "~100 000 CV" } as L,
-      detail: {
-        en: "Shortlists in minutes, with a written reason for each",
-        fr: "Des shortlists en quelques minutes, chaque choix justifié par écrit",
-      } as L,
-    },
-    {
-      domain: "cloud" as Domain,
-      tag: { en: "Report agents · OCP Group", fr: "Agents de rapports · Groupe OCP" } as L,
-      value: { en: "In use internally", fr: "Utilisée en interne" } as L,
-      detail: {
-        en: "Every claim in a report points back to its source",
-        fr: "Chaque affirmation d'un rapport renvoie à sa source",
-      } as L,
-    },
-  ],
 };
 
 /** The hero's search box: a real keyword search over the case studies. */
@@ -183,13 +146,6 @@ export const metrics: { value: string; label: L }[] = [
     label: {
       en: "clients I have worked with",
       fr: "clients accompagnés",
-    },
-  },
-  {
-    value: "EN · FR · AR",
-    label: {
-      en: "I work in all three",
-      fr: "je travaille dans les trois langues",
     },
   },
 ];
@@ -1489,20 +1445,11 @@ export const ui = {
   nav: [
     { href: "#work", label: { en: "Work", fr: "Travaux" } as L },
     { href: "#offers", label: { en: "Offers", fr: "Offres" } as L },
-    { href: "#about", label: { en: "About", fr: "À propos" } as L },
-    { href: "#writing", label: { en: "Writing", fr: "Articles" } as L },
+    { href: "#experience", label: { en: "Experience", fr: "Parcours" } as L },
+    { href: "#projects", label: { en: "Projects", fr: "Projets" } as L },
+    { href: "#toolbox", label: { en: "Tools", fr: "Outils" } as L },
     { href: "#contact", label: { en: "Contact", fr: "Contact" } as L },
   ],
-  bookCall: { en: "Book a call", fr: "Réserver un appel" } as L,
-  emailMe: { en: "Email me", fr: "M'écrire" } as L,
-  showAllRoles: { en: "Show all {n} roles", fr: "Afficher les {n} expériences" } as L,
-  showFewerRoles: { en: "Show fewer roles", fr: "Afficher moins d'expériences" } as L,
-  current: { en: "Current", fr: "En cours" } as L,
-  contactRows: {
-    email: { en: "Email", fr: "Email" } as L,
-    phone: { en: "Phone", fr: "Téléphone" } as L,
-    cv: { en: "CV", fr: "CV" } as L,
-  },
   skipToContent: { en: "Skip to main content", fr: "Aller au contenu principal" } as L,
   downloadCvLong: { en: "Download CV (PDF, French)", fr: "Télécharger le CV (PDF)" } as L,
   openMenu: { en: "Open navigation menu", fr: "Ouvrir le menu de navigation" } as L,
@@ -1551,8 +1498,8 @@ export const ui = {
   sections: {
     work: { en: "Selected work", fr: "Travaux sélectionnés" } as L,
     workLede: {
-      en: "A graduation project now in production, and seven client engagements. Each one says what the problem was, how I built it and what it does today.",
-      fr: "Un projet de fin d'études aujourd'hui en production, et sept missions clients. Pour chacune : le problème, la façon dont je l'ai construite et ce qu'elle fait aujourd'hui.",
+      en: "A graduation project now in production, and five client engagements.",
+      fr: "Un projet de fin d'études aujourd'hui en production, et cinq missions clients.",
     } as L,
     projects: { en: "Side projects", fr: "Projets personnels" } as L,
     projectsLede: {
@@ -1575,25 +1522,6 @@ export const ui = {
       fr: "Uniquement des outils utilisés sur de vrais projets.",
     } as L,
     education: { en: "Education", fr: "Formation" } as L,
-    how: { en: "What I build, part by part", fr: "Ce que je construis, pièce par pièce" } as L,
-    about: { en: "About me", fr: "À propos" } as L,
-    writing: { en: "Notes from the build", fr: "Notes de chantier" } as L,
-    writingLede: {
-      en: "Technical write-ups on systems I have shipped.",
-      fr: "Des articles techniques sur des systèmes que j'ai livrés.",
-    } as L,
-    toolboxShort: { en: "Toolbox", fr: "Boîte à outils" } as L,
-  },
-  /** Numbered section labels, as in "01 / Work". */
-  eyebrows: {
-    work: { en: "01 / Work", fr: "01 / Travaux" } as L,
-    offers: { en: "02 / Offers", fr: "02 / Offres" } as L,
-    how: { en: "03 / How I build", fr: "03 / Ma méthode" } as L,
-    testimonials: { en: "04 / What clients say", fr: "04 / Avis clients" } as L,
-    about: { en: "05 / About", fr: "05 / À propos" } as L,
-    projects: { en: "06 / Side projects", fr: "06 / Projets personnels" } as L,
-    writing: { en: "07 / Writing", fr: "07 / Articles" } as L,
-    contact: { en: "08 / Contact", fr: "08 / Contact" } as L,
   },
   footerRights: { en: "All rights reserved.", fr: "Tous droits réservés." } as L,
   builtWith: {

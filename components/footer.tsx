@@ -1,87 +1,69 @@
 "use client";
 
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import { BOOKING_URL, contact, identity, ui } from "@/lib/content";
+import { contact, identity, ui } from "@/lib/content";
 
-/** Contact panel and footer bar, shared by every page (anchor: #contact). */
 export function Footer() {
-  const { tr } = useLanguage();
+  const { language, tr } = useLanguage();
   const year = 2026;
-  const callHref = BOOKING_URL || `mailto:${identity.email}`;
-
-  const rows = [
-    { label: tr(ui.contactRows.email), value: identity.email, href: `mailto:${identity.email}` },
-    { label: tr(ui.contactRows.phone), value: identity.phone, href: identity.phoneHref },
-    { label: "LinkedIn", value: "ibrahim-goumrane", href: identity.linkedin, external: true },
-    { label: "GitHub", value: "ibrahimGoumrane", href: identity.github, external: true },
-  ];
 
   return (
-    <footer id="contact" className="scroll-mt-20 border-t border-rule">
+    <footer id="contact" className="scroll-mt-20 bg-ink text-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 md:py-24 lg:px-10">
-        <div className="brackets flex flex-wrap items-end gap-10 rounded-3xl border border-rule bg-paper p-7 sm:p-10 lg:p-14">
-          <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-4">
-            <p className="eyebrow uppercase">{tr(ui.eyebrows.contact)}</p>
-            <h2 className="wide max-w-[20ch] text-[2rem] leading-[1.08] text-balance sm:text-5xl">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <div>
+            <h2 className="wide max-w-[18ch] text-4xl leading-[1.02] text-balance sm:text-6xl">
               {tr(contact.title)}
             </h2>
-            <p className="max-w-[58ch] text-base leading-relaxed text-ink-soft sm:text-[1.0625rem]">
+            <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-white/90">
               {tr(contact.body)}
             </p>
-            <div className="mt-2 flex flex-wrap gap-3">
+
+            <a
+              href={`mailto:${identity.email}`}
+              className="semi-wide mt-8 inline-block rounded-lg bg-white px-5 py-3 text-base font-semibold break-all text-ink transition-colors duration-200 hover:bg-signal-tint sm:text-xl"
+            >
+              {identity.email}
+            </a>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
               <a
-                href={callHref}
-                {...(BOOKING_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="inline-flex min-h-12 items-center rounded-xl bg-signal px-5 font-semibold text-white transition-colors duration-200 hover:bg-ink"
+                href={identity.cv}
+                download="Ibrahim_Goumrane_CV.pdf"
+                className="inline-flex min-h-11 items-center rounded-lg border-2 border-white px-4 font-semibold transition-colors duration-200 hover:bg-white hover:text-ink"
               >
-                {tr(ui.bookCall)}
+                {tr(ui.downloadCvLong)}
               </a>
               <a
-                href={`mailto:${identity.email}`}
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-xl border-[1.5px] border-ink bg-canvas px-5 font-semibold text-ink transition-colors duration-200 hover:bg-stone-tint"
+                href={identity.phoneHref}
+                className="tnum inline-flex min-h-11 items-center px-2 font-medium underline-offset-4 hover:underline"
               >
-                <Mail className="size-[18px]" aria-hidden="true" />
-                {tr(ui.emailMe)}
+                {identity.phone}
               </a>
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-8">
-            <ul className="text-[0.95rem]">
-              {rows.map((row) => (
-                <li key={row.label}>
-                  <a
-                    href={row.href}
-                    {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex min-h-11 items-center justify-between gap-3 border-b border-rule py-2 underline-offset-4 hover:underline"
-                  >
-                    <span className="font-mono text-[0.8125rem] text-ink-soft uppercase">{row.label}</span>
-                    <span className="tnum min-w-0 truncate">{row.value}</span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={identity.cv}
-                  download="Ibrahim_Goumrane_CV.pdf"
-                  className="flex min-h-11 items-center justify-between gap-3 py-2 underline-offset-4 hover:underline"
-                >
-                  <span className="font-mono text-[0.8125rem] text-ink-soft uppercase">{tr(ui.contactRows.cv)}</span>
-                  <span>{tr(ui.downloadCvLong)}</span>
-                </a>
-              </li>
-            </ul>
-
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
             <div>
-              <h3 className="mb-2.5 font-mono text-[0.8125rem] text-ink-soft uppercase">
-                {tr(ui.availableForLabel)}
-              </h3>
-              <ul className="space-y-1.5 text-sm">
+              <h3 className="text-sm font-bold">{tr(ui.availableForLabel)}</h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/90">
                 {contact.availableFor.map((item, i) => (
                   <li key={i} className="flex gap-2.5">
-                    <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-sm bg-signal" />
+                    <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-sm bg-white/70" />
                     {tr(item)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold">{tr(ui.languagesLabel)}</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {contact.languages.map((lang, i) => (
+                  <li key={i} className="flex items-baseline justify-between gap-4 border-b border-white/25 pb-2">
+                    <span>{tr(lang.name)}</span>
+                    <span className="text-white/80">{tr(lang.level)}</span>
                   </li>
                 ))}
               </ul>
@@ -89,8 +71,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col-reverse gap-6 border-t border-rule pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-soft">
+        <div className="mt-16 flex flex-col-reverse gap-6 border-t border-white/25 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-white/80">
             © {year} {identity.name}. {tr(ui.footerRights)}{" "}
             <span className="block sm:inline">{tr(ui.builtWith)}</span>
           </p>
@@ -100,7 +82,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="grid size-11 place-items-center rounded-[10px] border border-rule text-ink transition-colors duration-200 hover:border-ink"
+              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink"
             >
               <Github className="size-5" aria-hidden="true" />
             </a>
@@ -109,7 +91,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="grid size-11 place-items-center rounded-[10px] border border-rule text-ink transition-colors duration-200 hover:border-ink"
+              className="grid size-11 place-items-center rounded-lg border-2 border-white/40 transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink"
             >
               <Linkedin className="size-5" aria-hidden="true" />
             </a>
